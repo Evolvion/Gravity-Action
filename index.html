@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Jan Vorel">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Test the derivative bounds for a gravitational action, see why three directions suffice, explore reconstruction from a trace and compare vacuum-wave coefficients. Read the article, calculations and Lean proofs offline.">
+  <title>When conservation forces a gravitational action · Jan Vorel</title>
+  <link rel="stylesheet" href="guide/main.css">
+  <script defer src="guide/main.js"></script>
+  <noscript><style>.interactive{display:none!important}</style></noscript>
+</head>
+<body class="tg-home">
+<a class="tg-skip" href="#content">Skip to content</a>
+<header class="tg-mast">
+  <div class="tg-bar">
+    <a class="tg-brand" href="index.html">
+      <svg viewBox="0 0 42 38" width="42" height="38" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M21 2 38 19 21 36 4 19Z"/>
+        <ellipse cx="21" cy="19" rx="17" ry="5.6" transform="rotate(-22 21 19)" stroke="#ad4926"/>
+        <circle cx="21" cy="19" r="2" fill="currentColor"/>
+      </svg>Gravity &amp; action
+    </a>
+    <nav aria-label="Paper guide">
+      <a href="index.html#count">Bounds</a><a href="index.html#planes">Planes</a><a href="index.html#trace">Trace</a>
+      <a href="index.html#exchange">Vacuum waves</a>
+      <a href="letter.html">Article</a><a href="lean.html">Lean</a>
+    </nav>
+    <a class="tg-pdf" href="Gravity-Action.pdf">Paper PDF&nbsp; ↗</a>
+  </div>
+</header>
+<main id="content" class="tg-wrap" tabindex="-1">
+  <section class="intro">
+    <div><p class="kicker">Jan Vorel <span>31 December 2026, 04:38 UTC</span></p>
+      <h1>When conservation forces a <em>gravitational action</em></h1></div>
+    <div class="lead">
+      <p>Suppose someone hands you a gravitational field equation and no action. Can you tell whether it could have come from one?</p>
+      <p>In three and four dimensions, conservation is enough through fourth order. In four-dimensional spacetime there is also a fifth-order counterexample. Start with the bound or see how the trace fixes almost the entire equation.</p>
+      <div class="links"><a href="letter.html">Annotated article →</a><a href="letter.html#sec-basic">Appendices →</a><a href="lean.html">Lean proofs →</a></div>
+    </div>
+  </section>
+  <section class="lesson dark" id="count">
+    <div>
+      <p class="kicker">01 <span>Derivative bounds</span></p>
+      <h2>Which bound applies?</h2>
+      <p>Assume a smooth natural symmetric equation for the metric alone, defined on all metric jets. Its divergence must vanish identically, even away from solutions.</p>
+      <p>Order counts the highest derivative on any one factor. Weight counts all derivatives above two per factor. Total count includes all derivatives on every factor.</p>
+      <p>For a product of third and fourth metric derivatives the three numbers are 4, 3 and 7.</p>
+      <div class="links"><a href="letter.html#th-four">Fourth-order proof →</a><a href="letter.html#th-total">Total count →</a></div>
+    </div>
+    <div class="interactive bounds">
+      <div class="choices">
+        <label>Dimension<select id="dim"><option value="3">3</option><option value="4" selected>4</option></select></label>
+        <label>Order at most<select id="order"><option>4</option><option selected>5</option><option>6</option><option>18</option><option value="inf">No cutoff</option></select></label>
+        <label>Weight at most<select id="weight"><option>4</option><option>5</option><option selected>6</option><option value="inf">No cutoff</option></select></label>
+        <label>Total at most<select id="budget"><option>14</option><option>16</option><option selected>18</option><option>20</option><option>30</option><option>32</option><option value="inf">No cutoff</option></select></label>
+      </div>
+      <div class="result" aria-live="polite">
+        <p id="verdict">An action is guaranteed</p>
+        <p id="reason">Through 18 total derivatives, the four-dimensional bound applies.</p>
+      </div>
+      <div class="control"><button type="button" id="safe">Fourth order</button><button type="button" id="openCase">Open interval</button><button type="button" id="witness">Fifth-order example</button></div>
+      <p class="caption">These are simultaneous upper bounds on the full equation. A finite weight assumes polynomial dependence on jets above order two. A finite total count assumes polynomial dependence on all positive-order jets.</p>
+    </div>
+  </section>
+  <section class="lesson" id="planes">
+    <div>
+      <p class="kicker">02 <span>Fourth order</span></p>
+      <h2>Why three directions suffice</h2>
+      <p>The key step tests a quadratic form in three dimensions. Adding any multiple of the momentum <i>p</i> to a vector leaves the value unchanged. Identifying those vectors leaves a plane.</p>
+      <p>Take <i>p</i> = <i>q</i><sub>b</sub> + <i>q</i><sub>c</sub> + <i>s q</i><sub>d</sub>. In the plane, use the images of <i>q</i><sub>b</sub> and <i>q</i><sub>d</sub> as axes. The image of <i>q</i><sub>c</sub> then has coordinates (−1, −<i>s</i>).</p>
+      <p>Conservation makes the quadratic vanish on all three lines. The two axes leave just the mixed term <i>2mxy</i>. Move the third line to see what it tells us about <i>m</i>.</p>
+      <div class="links"><a href="letter.html#eq-kill">Equation (13) →</a><a href="lean.html#Fourth">Lean proof →</a><a href="lean.html#Specialization">Coincident lines →</a></div>
+    </div>
+    <div class="interactive directions">
+      <svg class="plot" viewBox="0 0 460 244" role="img" aria-labelledby="plane-title plane-desc">
+        <title id="plane-title">Directions in the quotient plane</title>
+        <desc id="plane-desc">The third direction lies on a diagonal between the two axes.</desc>
+        <circle class="axis" cx="230" cy="122" r="95" fill="none"/>
+        <path class="fixed-line" d="M56 122H404 M230 11V233"/>
+        <path class="moving-line" id="q-line" d="M135 217L325 27"/>
+        <circle class="origin" cx="230" cy="122" r="4"/>
+        <text x="390" y="106">q<tspan dy="5" font-size="70%">b</tspan></text>
+        <text x="244" y="24">q<tspan dy="5" font-size="70%">d</tspan></text>
+        <text id="q-label" text-anchor="end" x="125" y="222">q<tspan dy="5" font-size="70%">c</tspan></text>
+      </svg>
+      <div class="control"><label for="split">Coefficient <i>s</i> <output id="s-value" for="split">1.00</output></label>
+        <div><button id="two-lines" type="button">Two lines</button> <button id="three-lines" type="button">Three lines</button></div>
+      </div>
+      <input id="split" type="range" min="0" max="1" step="0.05" value="1">
+      <div class="readings">
+        <div>Third constraint<output id="mixed" for="split">2m = 0</output></div>
+        <div>Mixed coefficient<output id="m-value" for="split">m = 0</output></div>
+      </div>
+      <p class="caption" id="split-reason" aria-live="polite">Three distinct directions force the quadratic to vanish on the entire plane.</p>
+    </div>
+  </section>
+  <section class="lesson rule" id="trace">
+    <div>
+      <p class="kicker">03 <span>Reconstruction</span></p>
+      <h2>What can the trace miss?</h2>
+      <p>In four-dimensional spacetime, distinct variational equations can have exactly the same trace at every metric. Their difference must be a multiple of the variation of the Weyl square.</p>
+      <p>Fix that multiple to one. For a transverse traceless input along a fixed spatial axis, choose frequency one and vary the spatial wave number <i>k</i>. The plot shows the negative of the contracted response divided by the squared polarization norm, (1 − <i>k</i>²)².</p>
+      <p>At <i>k</i> = 1 the wave is null. At <i>k</i> = 0 the timelike test recovers the full coefficient.</p>
+      <div class="links"><a href="letter.html#eq-TT">Calibration →</a><a href="lean.html#Electric">Check the sign →</a><a href="letter.html#cor-trace-test">Can a trace come from an action? →</a></div>
+    </div>
+    <div class="interactive">
+      <svg class="plot sea" viewBox="0 0 480 245" role="img" aria-labelledby="plot-title plot-desc">
+        <title id="plot-title">Response to one transverse traceless mode</title>
+        <desc id="plot-desc">For fixed frequency one, the normalized response decreases smoothly from one at zero spatial wave number to zero for a null wave.</desc>
+        <path class="axis" d="M37 18H460 M37 111H460 M37 204H460 M37 18V204 M248.5 18V204 M460 18V204"/>
+        <g text-anchor="end"><text x="27" y="23">1</text><text x="27" y="116">½</text><text x="27" y="209">0</text></g>
+        <text x="36" y="230">Timelike</text><text x="248" y="230" text-anchor="middle">k = ½</text><text x="461" y="230" text-anchor="end">Null</text>
+        <path id="curve" class="trace"/><path id="guide" class="guide"/><circle class="dot" id="marker" r="6"/>
+      </svg>
+      <div class="control"><label for="wave">Spatial wave number <i>k</i> <output id="k" for="wave">0.50</output></label>
+        <div><button id="rest" type="button">Timelike</button><button id="null" type="button">Null</button></div></div>
+      <input id="wave" type="range" min="0" max="100" step="1" value="50">
+      <div class="readings"><div>Squared momentum<output id="norm" for="wave">−0.75</output></div><div>Normalized response<output id="response" for="wave">0.5625</output></div></div>
+    </div>
+  </section>
+  <section class="lesson rule" id="exchange">
+    <div>
+      <p class="kicker">04 <span>Twelve vacuum waves</span></p>
+      <h2>Exchange the varied wave</h2>
+      <p>Each column in the calculation comes from a pair of free gravitational waves. If a regular multiplier restored an action, all twelve choices of the varied wave would yield the same mixed coefficient after the lower-order vacuum equations are solved.</p>
+      <p>The numbers are exact integer residues modulo 1009. A nonzero difference suffices to rule out equality. Its magnitude has no interpretation as a measured wave strength.</p>
+      <div class="links"><a href="letter.html#th-tt">Theorem G1 →</a><a href="letter.html#eq-cert">Exact coefficient →</a><a href="lean.html#Exchange">Exchange proof →</a><a href="checks/identities.py">Exact calculation →</a></div>
+    </div>
+    <div class="interactive">
+      <h3>Choose the second variation label</h3>
+      <div id="legs" class="legs" role="group" aria-label="Second label"></div>
+      <div class="readings triple" aria-live="polite">
+        <div>Fixed T₀<output>520</output></div><div>Selected <span id="other">T₁</span><output id="score">816</output></div>
+        <div>Difference<output id="delta">296</output></div>
+      </div>
+      <p class="caption" id="comparison">The selected coefficient differs from T₀. This is a test of exchange symmetry at zero total momentum.</p>
+    </div>
+  </section>
+  <section class="results rule" id="proof">
+    <div class="pair">
+      <div><p class="kicker">05 <span>Proof guide</span></p>
+        <h2>Check where each proof begins</h2></div>
+      <div><p>The 486 Lean results include helper lemmas. Each of the 23 numbered statements has a checked component. The coverage map explains which steps still rely on the written proof.</p>
+        <div class="links"><a href="letter.html#sec-verification">Scope of the checks →</a><a href="lean/COVERAGE.md">Coverage map →</a><a href="lean.html#Converse">Fourth order →</a><a href="lean.html#Bianchi">Six-form argument →</a><a href="lean.html#Residual">Closedness →</a></div>
+        <div class="links"><a href="paper/article.tex">LaTeX source</a><a href="verify.py">Verification script</a><a href="README.md">Build instructions</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="tg-wrap"><a href="#content">Back to the beginning ↑</a><a href="Gravity-Action.pdf">Article PDF</a><a href="letter.html#sec-verification">Proof coverage</a><a href="https://doi.org/10.5281/zenodo.25817787">Zenodo record ↗</a><a href="CITATION.bib">Cite the paper</a></footer>
+</body></html>

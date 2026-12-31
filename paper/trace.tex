@@ -1,0 +1,162 @@
+\sect{What one trace and one polarization fix}\label{sec:trace}
+
+In four Lorentzian dimensions set
+\[
+ H_C=\eu(C_{abcd}C^{abcd}),\qquad H_R=\eu(\RR^2).
+\]
+Using $H_C$ fixes the normalization of the Bach tensor throughout.
+
+\begin{theorem}[Four-dimensional reconstruction]\label{th:trace}
+Let $F$ pass the test of Theorem~\ref{th:scale} in four-dimensional
+spacetime. Its full off-shell trace determines $F$ up to a constant
+multiple of $H_C$. More precisely
+\begin{equation}\label{eq:reconstruct}
+  F=\eu\big(L_{\rm reg}+b\RR^2+a\,C_{abcd}C^{abcd}\big),
+  \qquad \tau\wt4=6b\Box\RR .
+\end{equation}
+One off-shell transverse traceless coefficient in the flat
+linearization fixes $a$. This holds in particular for every conserved
+natural equation of order at most four.
+\end{theorem}
+
+\lead{Calibration}
+At a constant Minkowski metric $\eta$ take a unit timelike covector
+$\xi$ and a nonzero spatial trace-free matrix $A$ in its rest frame.
+Use $\partial\mapsto\ii p$. Let $\sigma_4(DF_\eta)$ denote the part
+of momentum degree four, even for an equation of higher order.
+Then
+\begin{equation}\label{eq:TT}
+ a=-\frac{A:\sigma_4(DF_\eta)(\xi)A}{A:A}.
+\end{equation}
+Here the colon denotes contraction in the spatial frame.
+Equivalently one extracts the fourth power of the frequency for
+a spatially homogeneous trace-free perturbation.
+
+\begin{proof}
+It remains to classify the natural conserved tensor $F\wt4$.
+Its flat linearization is precisely the degree-four part above.
+At nonzero timelike momentum naturality kills gauge inputs and
+conservation makes the output transverse. Indeed the background
+value of $F\wt4$ is zero. In the rest frame the symbol therefore
+acts on spatial symmetric matrices. Under $SO(3)$ these split
+into a scalar and the irreducible five-dimensional space of
+traceless matrices. A commuting real endomorphism is scalar on
+each summand. One can see this by applying it to
+$n\otimes n-\mathbf1/3$ for a unit vector $n$. The stabilizer of
+$n$ fixes only this line within the traceless summand, and its
+rotates span that summand.
+
+The two model tensors give independent symbols. In four dimensions
+the density $\sqrt{|\det g|}\, C_{abcd}C^{abcd}$ is invariant
+under local Weyl scaling, so $H_C$ has zero trace. Direct variation
+gives
+\[
+ H_R=2\RR\,\Ric-\tfrac12\RR^2g
+             +2(g\Box-\nabla\nabla)\RR .
+\]
+Thus $\tr_g H_R=6\Box\RR$. At $p=\xi$, $\delta\RR=-\tr A$ for a spatial input. Hence $H_R$
+detects the scalar and kills the traceless input. For that traceless
+input the linearized Weyl curvature has electric part $A/4$ and
+magnetic part zero by Section~\ref{sec:example}. The two opposite
+Fourier modes in the second variation of the Weyl square thus give
+$2\cdot8(A/4):(A/4)=A:A$. By the sign of \eqref{eq:density}
+the contraction with $DH_C$ is $-A:A$, proving \eqref{eq:TT}.
+
+Choose $a,b$ to cancel the two symbol components. Covariance and
+homogeneity give cancellation on the entire timelike cone, hence
+everywhere by polynomiality. In normal coordinates total count four
+permits only a term linear in fourth derivatives and a quadratic
+term in second derivatives. The former is now zero since its
+coefficient depends only on the metric value. In geodesic normal
+coordinates the second jet is linear in algebraic curvature.
+Consequently the residual is $Q(R,R)$, with $R$ denoting the full
+curvature and $Q$ a symmetric bilinear function of algebraic
+curvature tensors.
+
+\lead{The quadratic remainder}
+For this step identify vectors and covectors with the metric.
+Contract the principal divergence identity with a third jet of
+the form $u\otimes u\otimes p^{\otimes3}$. Writing
+$K(p,u)=(p\wedge u)^{\otimes2}$ gives
+\[
+                Q(R,K(p,u))\,p=0 .
+\]
+Indeed the linearized curvature on this rank-one input is a
+nonzero constant times $K(p,u)$ before the divergence. Interchanging
+$p,u$ kills $u$ as well. Symmetry of $Q$ now makes
+$Q(K(p,u),K(q,v))$ annihilate all four covectors $p,u,q,v$.
+This gives zero on a basis and, by continuity, on every tuple.
+For a direct argument in the dependent case take any nonzero
+relation among the four covectors. Perturb a covector having nonzero
+coefficient by $t z$. The same combination of the new inputs is
+a nonzero multiple of $z$ for $t\ne0$, so the new output kills
+$z$. Pass to the limit for each $z$.
+
+The $K(p,u)$ span algebraic curvature space. Indeed the rank-one
+second jets span the space of second jets and the curvature map
+at a constant metric is onto by the normal-coordinate formula.
+Thus $Q=0$. Taking the trace determines $b$, and
+Corollary~\ref{cor:integral} gives \eqref{eq:reconstruct}.
+\end{proof}
+
+\begin{corollary}[Einstein trace]\label{cor:Einstein}
+In the class of Theorem~\ref{th:trace}, if $\tr_g F=4\Lambda-\RR$
+at every metric, then
+\begin{equation}\label{eq:einstein}
+                       F=G+\Lambda g+aH_C .
+\end{equation}
+If \eqref{eq:TT} gives zero, the equation is exactly Einstein's
+with cosmological constant.
+\end{corollary}
+
+The requirement on the trace is an identity before imposing the
+field equations. A trace evaluated only on their solutions would
+give no such conclusion. The timelike choice in \eqref{eq:TT}
+also matters. On transverse traceless data the Weyl-square symbol
+is $-(p^2)^2$ times the input, first for timelike $p$ and then
+by continuation to spatially polarized null waves. For example
+keep the spatial propagation axis and polarization fixed while
+varying the frequency. Free null waves cannot fix $a$.
+
+\subsect{Starting from a proposed trace alone}\label{sub:scalar}
+
+One can also ask whether there exists \emph{any} equation of
+the above kind with a prescribed trace. This version does not
+require a candidate tensor as input.
+
+\begin{corollary}[Trace existence test]\label{cor:trace-test}
+Let $q(g)$ be a smooth natural scalar of finite order on all metric
+jets in four-dimensional spacetime. Put $q_t=q(t^{-2}g)$ and
+$\dot q=\partial_t q_t|_{t=1}$. Then $q$ is the trace of a
+conserved variational natural metric tensor if and only if
+\begin{equation}\label{eq:scalar-test}
+ \dot q-4q=2\tr_g\eu(q),\qquad [t^4]q_t=c\Box\RR
+\end{equation}
+for a constant $c$. All such tensors are obtained from
+\eqref{eq:reconstruct} with $\tau=q$, $b=c/6$ and arbitrary $a$.
+\end{corollary}
+\begin{proof}
+Necessity follows by tracing \eqref{eq:euler} and using
+Theorem~\ref{th:trace}. Conversely, varying
+$\int q_t\,\dV=t^4\int q(S_tg)\,\dd V_{S_tg}$ gives
+$\eu(q_t)=t^2\eu(q)(S_tg)$. Applying the first
+identity at the scaled metric therefore gives
+\[
+           (t\partial_t-4)q_t=2\tr_g\eu(q_t).
+\]
+The same Taylor subtraction and integration as in
+Corollary~\ref{cor:integral} now gives
+$\tr_g\eu(L_{\rm reg}[q])=q-[t^4]q_t$. The second condition
+restores the missing trace by adding $(c/6)\RR^2$. The scalar
+action is natural, so the resulting tensor is conserved.
+\end{proof}
+
+The conditions have different content. For $q=\RR^3$ the first
+fails by a term $18\Box(\RR^2)$. Adding $9\Box(\RR^2)$ to the
+proposed trace repairs it. For $q=C_{abcd}C^{abcd}$ the first
+passes and the second fails. Indeed $\Box\RR$ has a nonzero flat
+linearization whereas the Weyl square starts quadratically. This
+distinction is familiar from the study of local terms in Weyl
+anomalies \cite{Boulanger,Barvinsky}. Here the test concerns
+smooth finite-jet metric actions. Nonlocal effective actions and
+additional compensating fields lie outside its hypotheses.

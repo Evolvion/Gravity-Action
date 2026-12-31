@@ -1,0 +1,119 @@
+\sect{A single direction in the Helmholtz test}\label{sec:scale}
+
+Return to arbitrary finite order and $D\ge2$. The full Helmholtz
+test exchanges two independent perturbations. One of them can be
+fixed once and for all, provided the test is made at every metric.
+
+\begin{theorem}[Uniform rescaling]\label{th:scale}
+Under the hypotheses of Section~\ref{sec:setup}, the following
+conditions are equivalent.
+\begin{enumerate}
+\item $\Theta$ is locally variational.
+\item $\Omega_g(g,h)=0$ for every $g$ and every compactly supported $h$.
+\item With $\tau(g)=\tr_g F(g)$ one has the tensor identity
+\begin{equation}\label{eq:radial}
+     (D-2)F+2\,DF_g[g]+2\eu(\tau)=0 .
+\end{equation}
+\end{enumerate}
+In the second condition the first argument can be cut off to equal
+$g$ near the support of $h$.
+\end{theorem}
+
+\lead{The scaling family}
+Set $S_tg=t^{-2}g$, $t>0$, and write
+\begin{equation}\label{eq:scaled}
+  F_t(g)=t^2F(S_tg),\quad \tau_t=\tr_g F_t,\quad
+  \Theta_t=t^D S_t^*\Theta .
+\end{equation}
+The last expression is the one-form of $F_t$ by
+\eqref{eq:density}. The connection is unchanged by constant
+rescaling, so $F_t$ is conserved. Naturality under the coordinate
+map $x\mapsto tx$ gives, at the origin,
+\[
+ F_t(g)(0)=F\big(g(t\,\cdot)\big)(0),
+\]
+where $g(t\,\cdot)$ denotes the matrix of metric components
+evaluated at $tx$. Thus the $k$th coordinate derivatives of $g$
+acquire factors $t^k$. The same evaluation of the component
+formula gives a smooth extension through $t=0$ on finite jet
+space, whether or not negative dilations preserve orientation. It also explains why smoothness at the flat jet
+is essential.
+
+Use $F\wt{j}=[t^j]F_t$ for the Taylor coefficient with the factorial
+divided out, and similarly for $\tau$. Each coefficient is natural
+and conserved, polynomial in the positive-order derivatives of $g$
+with \emph{total} derivative count $j$. For this count a factor
+$\partial^k g$ costs $k$, including at orders one and two.
+Taking coefficients commutes with finite variations and integrations
+by parts. No convergent power series is required.
+
+\begin{proof}[Proof of Theorem~\ref{th:scale}]
+Let $X(g)=-2g$ as a vector field on metrics. One has
+$\iota_X\Theta=2\int\tau\,\dV$. Cartan's identity gives
+$\iota_X\Omega=\lie_X\Theta-\delta\iota_X\Theta$.
+Differentiating \eqref{eq:scaled} at $t=1$ shows that
+$\lie_X\Theta$ has tensor $(2-D)F-2DF_g[g]$. This proves the
+equivalence of the last two conditions. All identities with a
+noncompact direction are local after the other argument is fixed.
+
+The first condition implies the second. Conversely, if
+$\iota_X\Omega=0$, then $\lie_X\Omega=0$ since $\delta\Omega=0$.
+The flow at parameter $\log t$ is $S_t$, whence
+\begin{equation}\label{eq:critical}
+       \Omega[F_t]=t^D S_t^*\Omega=t^D\Omega .
+\end{equation}
+The coefficient of $t^D$ gives $\Omega=\Omega[F\wt{D}]$.
+Every monomial of total count $D$ has weight at most $D-2$,
+since the first two derivatives on each factor cost no weight.
+Theorem~\ref{th:weight} now gives $\Omega=0$.
+\end{proof}
+
+\lead{What the trace determines}
+Oliva and Ray \cite[Appendix~A]{OR} discuss the trace for
+Lagrangians of fixed derivative count. Peng and Li
+\cite[Eqs.~(15)--(20)]{PL} give an off-shell trace identity for
+higher-derivative actions and conditions under which the field
+equations reduce the Lagrangian to a divergence. Here the input is
+a conserved tensor. The rescaling test establishes variationality,
+and the reconstruction isolates the critical degree even when
+the unmodified scaling integral would diverge. For a comparison
+with changes of endpoint in the Vainberg--Tonti integral see
+\cite{VK,HPV}. If \eqref{eq:radial} holds then
+\begin{equation}\label{eq:euler}
+ (t\partial_t-D)F_t=2\eu(\tau_t),\qquad
+ (j-D)F\wt j=2\eu(\tau\wt j).
+\end{equation}
+Indeed, differentiate $t^D S_t^*\Theta$ and use
+$\lie_X\Theta=\delta\iota_X\Theta$.
+In particular $\eu(\tau\wt D)=0$. The scalar $\tau\wt D$ itself
+need not vanish.
+
+\begin{corollary}[Reconstruction away from degree $D$]\label{cor:integral}
+For a locally variational tensor as above,
+\begin{equation}\label{eq:Lreg}
+\begin{aligned}
+ F&=F\wt D+\eu(L_{\rm reg}),\\
+ L_{\rm reg}
+ &=\sum_{j=0}^{D-1}\frac{2\,\tau\wt j}{j-D}\\
+ &\quad+2\int_0^1\frac{\tau_t-\sum_{j=0}^D t^j\tau\wt j}{t^{D+1}}\,\dd t .
+\end{aligned}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Subtract the Taylor polynomials through degree $D$ on both sides
+of \eqref{eq:euler}. For the remainder $r_t$ on the tensor side,
+$t^{-D-1}(t\partial_t-D)r_t=\partial_t(t^{-D}r_t)$.
+Its primitive tends to zero at the lower endpoint. Integrating gives
+\eqref{eq:Lreg}. Taylor's remainder formula with jet parameters
+makes the divided scalar remainder smooth down to zero, including
+all derivatives used by $\eu$. Thus the integral is a smooth
+function of a finite jet.
+\end{proof}
+
+For a first check, $\tau= D\Lambda-(D-2)\RR/2$ gives the scalar
+$\RR-2\Lambda$ for $D>2$. In four dimensions the trace of
+$\eu(\RR^3)$ is $\RR^3+9\Box(\RR^2)$, of total count six.
+Equation~\eqref{eq:Lreg} returns this same scalar, differing from
+$\RR^3$ by a divergence. The unresolved coefficient $F\wt D$ in
+\eqref{eq:Lreg} is the only one at which this procedure loses
+information.

@@ -1,0 +1,115 @@
+\sect{The rotation calculation}\label{app:rank}
+\begin{proof}[Proof of Lemma~\ref{lem:rank}]
+Number the basis legs $1,\ldots,D$ and call the other legs $*$ and $0$.
+Work where the first $D$ columns are independent. Besides the
+simultaneous rotation, \eqref{eq:rotate} allows the field $V_M$ with
+\[
+ \begin{gathered}
+ \dot p_i=w_i M p_i,\qquad
+ \dot A_i=w_i(M A_i+A_i M^T),\\
+ w_* =1,\quad w_0=0,\quad
+ w_{1:D}=-[p_1\ \cdots\ p_D]^{-1} p_* .
+ \end{gathered}
+\]
+The weights must vary with the momenta in taking Lie brackets. To
+keep track of all rotations use frames $G_i$ with $p_i=G_i p_i^0$,
+$A_i=G_i A_i^0 G_i^T$ and $\dot G_i=w_i M G_i$.
+The desired span in frame coordinates consists of skew matrices $B_i$
+with $\sum B_i p_i=0$. All brackets preserve this condition.
+The projection from frames to the momenta and polarizations sends
+each of these generators to the field in \eqref{eq:rotate}. The weights
+use only momenta, so this projection respects their brackets.
+
+It suffices to attain the span at one choice of momenta, since
+the coefficients are rational and the constraint has rank $D$ when
+there are two nonparallel momenta. Indeed the images of two rotation
+orbits in momentum space are the two perpendicular hyperplanes,
+which span the full space. Evaluate at $G_i=\mathbf1$, $p_j^0=e_j$ for $1\le j\le D$ and
+\[
+ p_*^0=-\sum_j w_j e_j,\qquad
+ p_0^0=\sum_j(w_j-1)e_j .
+\]
+The initial $w_j$ can be chosen freely. Subtract a simultaneous
+rotation and one $V_M$ to set $B_0=B_*=0$. It remains to produce
+\begin{equation}\label{eq:small}
+ (B_1,\ldots,B_D),\qquad B_i^T=-B_i,\qquad \sum_i B_i e_i=0 .
+\end{equation}
+For $D=2$ this space is zero.
+
+\lead{Reduction to triples}
+For $D\ge3$ the space \eqref{eq:small} is spanned by its subspaces
+on triples of coordinate axes. An entry $(B_i)_{jk}$ with $i,j,k$
+distinct is free and uses three axes. For fixed $j$, the entries
+$(B_i)_{ji}$, $i\ne j$, sum to zero. Differences of two entries
+span this constraint and again use three axes.
+
+Consider any such triple, relabeled $1,2,3$, and take all generators
+within it. Under their flows the basis matrix stays block diagonal
+with the complementary block fixed. The complementary coordinates
+of $p_*$ and weights outside the triple are constant. On the active
+block the weights therefore follow exactly the dimension-three rule.
+On any spectator frame the generators act by a common rotation
+multiplied by that leg's constant weight. A bracket of length $l$
+there is the constant-weight bracket multiplied by $w_i^l$.
+This also holds for legs $*$ and $0$.
+
+\lead{Six independent brackets}
+Let $M_{jk}=e_j e_k^T-e_k e_j^T$. Put
+$A=V_{M_{12}}$, $B=V_{M_{13}}$, $C=V_{M_{23}}$ and
+$[L,M,N]=[L,[M,N]]$, with $[L,M]=LM-ML$ on functions.
+Use the following six fields in order,
+\[
+ \begin{aligned}
+ F_1&=[A,B,C],& F_2&=[B,A,C],\\
+ F_3&=[B,B,C]-[A,A,C],&
+ F_4&=[C,A,C]-[B,A,B],\\
+ F_5&=[C,B,C]+[A,A,B],& F_6&=[A,F_1].
+ \end{aligned}
+\]
+Each constant-weight combination is zero by the three rotation
+commutators. Consequently these fields vanish on every spectator frame.
+For the three active legs take initial weights $(2,3,4)$. Use the
+coordinates
+\[
+ ((B_1)_{12},(B_1)_{13},(B_2)_{12},
+            (B_1)_{23},(B_2)_{13},(B_3)_{12})
+\]
+on \eqref{eq:small} in dimension three. The rows for $F_1,\ldots,F_6$
+are
+\begin{equation}\label{eq:matrix}
+ \begin{pmatrix}
+ -24&-12&14&0&0&0\\
+ 12&24&16&0&0&0\\
+ -12&-12&0&-6&30&30\\
+ -18&0&48&60&60&36\\
+ 0&-12&-48&-60&36&60\\
+ 20&-96&-118&0&0&-24
+ \end{pmatrix}.
+\end{equation}
+The determinant is $170\,532\,864$.
+
+Here are explicit rules to reproduce the entries. Expand each bracket
+into signed words. For a word with successive generators $V_{M_j}$,
+start at the identity frames with weights as above. Work in the
+commutative algebra $t_j^2=0$ with one new variable per letter.
+At each step solve for the current weights and replace each frame by
+\[
+ G_i\ \longleftarrow\ (\mathbf1+t_j w_i M_j)G_i .
+\]
+The coefficient of the product of all the $t_j$ is that word applied
+to the frame. This follows by the first-order Taylor rule at each step.
+For instance for $F_1$ sum the words $ABC-ACB-BCA+CBA$. In the
+weight calculation let $Q=[p_1\ p_2\ p_3]$ on the block and
+write $[S]$ for the coefficient with set of letters $S$. Since
+$Q[\emptyset]=\mathbf1$, solve successively by
+\[
+ w[S]=-p_*[S]-\sum_{\emptyset\ne T\subseteq S}Q[T]w[S\setminus T].
+\]
+The companion program implements these rules over the integers.
+
+By \eqref{eq:matrix} each triple works on a nonempty open set given
+by a nonvanishing polynomial in its three weights. The product over
+all triples is still a nonzero polynomial. Choose one set of initial
+weights where none vanishes. The triple subspaces now span
+\eqref{eq:small} simultaneously, proving the lemma.
+\end{proof}

@@ -1,0 +1,89 @@
+\sect{The curvature form at equality}\label{sec:curvature}
+
+The six inputs of Section~\ref{sec:planes} have a useful geometric
+interpretation even without an order-four hypothesis. Let $\cV$
+be the 20-dimensional vector space of algebraic curvature tensors
+in an oriented orthonormal frame. An alternating form on $\cV$ is
+called \emph{basic} if it is invariant under changes of oriented
+frame and vanishes on inserting any tangent to a frame orbit.
+
+\begin{lemma}[Six-form]\label{lem:basic}
+In four dimensions suppose the least maximizer of
+Section~\ref{sec:weight} has $n=6$, $W=16$. Assume the symbol
+coefficients in normal coordinates depend only on the curvature
+$R$. There is a unique smooth basic six-form $\omega$ on $\cV$
+such that for $A_i=u_i\otimes u_i$,
+\begin{equation}\label{eq:basic-symbol}
+ \begin{aligned}
+ H_i&=\Delta_i\,\omega_R(K_0,\ldots,K_5),\\
+ K_j&=-\tfrac12(p_j\wedge u_j)^{\otimes2}.
+ \end{aligned}
+\end{equation}
+Linear dependence of the symbol on $R$ gives linear dependence
+of $\omega_R$ on $R$.
+\end{lemma}
+
+\begin{proof}
+The argument to Lemma~\ref{lem:planes} used only these degrees,
+horizontality and the symmetry of the derivatives. The sign of
+$K_j$ is for $\partial\mapsto p$, without $\ii$.
+We first show that the quotient $P$ descends linearly to each
+curvature argument.
+
+\lead{Descent to curvature}
+Fix the other five simple bivectors generically. The function of
+$p\wedge u$ is quadratic in $p$ for fixed $u$, and likewise in $u$
+for fixed $p$. Indeed it scales by the square under multiplication
+of the bivector by a scalar, so interchanging $p,u$ preserves it.
+Finite interpolation in each variable makes it a joint polynomial
+of bidegree $(2,2)$. Write it as $T(pp,uu)$ with $T$ symmetric
+bilinear on symmetric matrices, using $pu=p\sod u$ with the
+factor $1/2$. Shear invariance gives $T(vv,vv)=0$. Polarize to get
+\[
+             T(pp,uu)+2T(pu,pu)=0 .
+\]
+Thus $T^{abcd}Z_{ac}Z_{bd}=3T(pp,uu)$ for $Z=p\wedge u$.
+This is a linear functional of $Z^{\otimes2}$.
+
+The simple squares span $\cV$ as in Section~\ref{sec:trace}.
+Choose a basis of them for each leg, generically so that all mixed
+tuples used for interpolation satisfy the spanning conditions
+of Lemma~\ref{lem:planes}. Successive interpolation gives a unique
+multilinear form, alternating by the sign of $P$. The equality
+extends as a polynomial identity on closed representatives. These
+are fixed linear operations on the symbol coefficients, including
+division by the fixed minor on its image. This proves smoothness
+and the assertion about linear dependence. Naturality gives
+invariance in an oriented frame.
+
+\lead{Tangents to the frame orbit}
+In geodesic normal coordinates take $X(x)=Mx$ with $M$ skew for
+the metric at the origin. Then $\lie_Xg$ vanishes through its
+first jet there and its curvature variation is $M\cdot R$.
+Differentiate \eqref{eq:horizontal} four times, anchoring on the
+other test leg, numbered zero. Terms in which a derivative hits
+$\lie_Xg$ have degree at most $W_5\le13$ because $X(0)=0$.
+In degree 14 only the second jet of the unvaried $\lie_Xg$ can
+occur. In \eqref{eq:basic-symbol} take the part quadratic in $p_1$,
+with $p_0=-\sum_{j>0}p_j$. Equivalently set $p_1=0$ outside
+$K_1$ and insert the actual second jet there by linearity. This gives
+\[
+  \Delta_1\,\omega_R(K_0,M\cdot R,K_2,\ldots,K_5)=0 ,
+  \qquad p_0=-\sum_{j=2}^5 p_j .
+\]
+For generic five planes choose one covector in each of the last
+four to make a basis. Choose $p_0$ in the first plane with every
+basis component nonzero. Rescale the four basis vectors to sum to
+$-p_0$, keeping their bivectors fixed by the choice of partners.
+The determinant is nonzero. Density and spanning give the desired
+vanishing on every orbit tangent.
+\end{proof}
+
+The lemma applies whenever an obstruction has $B\le6$. For then
+\eqref{eq:budget} is saturated and all the high-jet weight is used
+by the five differentiated inputs. Only the metric through order
+two can remain in the coefficients. In normal coordinates this
+leaves $R$. Appendices~\ref{sec:basic} and~\ref{sec:projection} show that in
+this case $\omega$ is closed, determines the \emph{entire} defect,
+and admits a primitive that contains the Einstein equation as a
+factor.

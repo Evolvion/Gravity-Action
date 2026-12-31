@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Cite the paper for the scientific results. Identify the commit for code and formal proofs."
+type: software
+license: MIT
+title: "When conservation forces a gravitational action — companion files"
+authors:
+  - family-names: Vorel
+    given-names: Jan
+    email: jan.vorel@evolvion.com
+preferred-citation:
+  type: generic
+  doi: "10.5281/zenodo.25817787"
+  url: "https://doi.org/10.5281/zenodo.25817787"
+  title: "When conservation forces a gravitational action"
+  authors:
+    - family-names: Vorel
+      given-names: Jan
+  year: 2026
+  notes: "Zenodo. The article and explanatory guide text are licensed under CC BY 4.0."

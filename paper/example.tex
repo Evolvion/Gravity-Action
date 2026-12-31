@@ -1,0 +1,111 @@
+\sect{A fifth-order example}\label{sec:example}
+We use the determinant construction of \cite[Proposition~2.1]{NG}.
+Here $\dd$ is the spacetime differential and $\delta$ is variation
+on the space of metrics. For $D+1$ natural scalars $u_j$ of a finite
+metric jet and a multiplier $\Phi$, take the local one-form
+\begin{equation}\label{eq:basic}
+ \mathcal A_g(h)=\int\Phi\sum_{j=1}^{D+1}(-1)^{j-1}\delta_h u_j
+          \bigwedge_{\ell\ne j}\dd u_\ell ,
+\end{equation}
+where the wedge is in increasing order.
+For a chosen orientation $\Phi$ can be a scalar. For an
+orientation-independent tensor it can be a pseudoscalar. Integrating
+by parts in $h$ gives a symmetric metric density and hence a tensor by
+\eqref{eq:density}. On $h=\lie_Xg$ the integrand vanishes pointwise,
+being the contraction of a $(D+1)$-form in $D$ dimensions. The tensor is
+therefore identically conserved.
+
+Set $U=(\Phi,u_1,\ldots,u_{D+1})^T$. On a coordinate patch,
+\begin{equation}\label{eq:exterior}
+ (\delta\mathcal A)_g(h,k)=
+ \int\det(\delta_h U,\delta_k U,\partial_1 U,\ldots,\partial_D U)\,\dd^D x .
+\end{equation}
+Apply the total differential to
+$\Phi\,\dd_{\rm tot}u_1\wedge\cdots\wedge\dd_{\rm tot}u_{D+1}$ on a
+two-parameter family. The spacetime divergence integrates to zero on
+compact variations. A nonzero exterior derivative obstructs any
+local action because second variations commute.
+
+In four Lorentzian dimensions take
+\begin{equation}\label{eq:choicefive}
+ U=(C\cdot{}^\star C,\ C\cdot C,\ \tr A,\ \tr A^2,\ \tr A^3,\ \tr A^4)^T .
+\end{equation}
+Here $A=g^{-1}\Ric$, $C$ is Weyl, the dot denotes full contraction, and the dual
+acts on the first pair. The pseudoscalar compensates the orientation
+in \eqref{eq:basic}. Each entry uses two derivatives. Integrating
+the two derivatives on the variation off it can increase the order
+of a gradient of $U$ from three to at most five.
+
+\lead{Choosing the algebraic curvature}
+Use signature $(-+++)$ and $\epsilon_{0123}=1$.
+In a normal orthonormal frame specify the mixed Ricci tensor $A$,
+electric Weyl part $E_{ij}=C_{0i0j}$ and magnetic part
+$B_{ij}={}^\star C_{0i0j}$ at one point by
+\[
+ A=\begin{pmatrix}
+ -2&-1&-1&-1\\ 1&3&0&0\\1&0&5&0\\1&0&0&7
+ \end{pmatrix},\quad
+ \begin{aligned}
+ E&=\operatorname{diag}(1,-1,0),\\
+ B&=E+e_1 e_2^T+e_2 e_1^T .
+ \end{aligned}
+\]
+These data prescribe an algebraic curvature tensor. A metric second
+jet with this curvature is obtained from the quadratic normal-coordinate
+term $-R_{ikjl}x^k x^l/3$. The two Weyl scalars are $16E:B$ and
+$8(E:E-B:B)$.
+
+\lead{Two variation columns}
+Use the Fourier convention $\partial\mapsto\ii\xi$ and
+$\xi=(1,0,0,0)$. A purely spatial variation $2S$ gives principal
+curvature variation $\delta R_{0i0j}=S_{ij}$ with the other blocks
+zero. Thus
+\[
+ \delta A=\operatorname{diag}(-\tr S,-S),\quad
+ \delta E=\tfrac12 S^{\TF},\quad \delta B=0 .
+\]
+Using $\delta\tr A^j=j\tr(A^{j-1}\delta A)$ gives the following
+matrix of principal variations. Rows correspond to the three diagonal
+entries of $S$ followed by its $12,13,23$ entries, each off-diagonal
+entry acting symmetrically. Columns are ordered as in \eqref{eq:choicefive}.
+\begin{equation}\label{eq:rankfive}
+ \begin{pmatrix}
+ 8&8&-2&-2&-27&-48\\
+ -8&-8&-2&-6&-75&-424\\
+ 0&0&-2&-10&-147&-1280\\
+ 16&0&0&0&6&48\\
+ 0&0&0&0&6&64\\
+ 0&0&0&0&6&80
+ \end{pmatrix}.
+\end{equation}
+Its determinant is $-294\,912$. Surjectivity onto the six entries persists for covectors
+in an open neighborhood of $\xi$.
+
+\lead{Four spacetime columns}
+Vary the third metric jet by $H\otimes q^{\otimes3}$. Its contribution
+to $\dd U$ is, up to sign, the principal variation at $q$ tensored
+with $q$. The second jet remains fixed during this operation.
+Four independent $q$ in that neighborhood therefore prescribe
+$\dd U$ arbitrarily. Choose four independent columns and take two
+variation columns at $\xi,-\xi$ completing a basis. The determinant
+\eqref{eq:exterior} is then nonzero at top order after integration
+by parts. This proves sharpness in Theorem~\ref{th:four}. The weight bound is sharp as well.
+There are four gradients of two-jet scalars, costing at most four
+units of weight in all. The formal adjoint adds at most two.
+The example has $B\le6$ and order at most five. Its nonzero
+Helmholtz form forces equality in both bounds.
+
+\lead{A lower total count}
+There is a useful variant. Replace $\tr A^4$ by
+$-\tr(\mathcal W^3)$, where $\mathcal W$ is the Weyl
+endomorphism on bivectors, and add $e_1e_3^T+e_3e_1^T$ to
+the specified $B$. In the time-space and dual spatial bivector
+basis, $\mathcal W$ has diagonal blocks $-E$ and off-diagonal
+blocks $B,-B$. Its negative cubic trace varies by
+$3(E^2-B^2):S^{\TF}$. Thus in \eqref{eq:rankfive} only the
+first and last columns change. They become, respectively,
+\[
+ (8,-8,0,16,16,0)^T,\qquad (-2,1,1,0,-6,-6)^T .
+\]
+The determinant is $-110\,592$. The same argument applies, with
+two fewer derivatives in the last scalar.

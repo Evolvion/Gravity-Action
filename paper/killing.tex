@@ -1,0 +1,125 @@
+\sect{What a Killing field guarantees}\label{sec:killing}
+We now allow arbitrary finite order and dimension $D\ge2$. Use the determinant one-form of \eqref{eq:basic}, following \cite{NG}. Fix a background $\bg$ and denote by
+$\Theta_{[r]}(h)$ the homogeneous term of degree $r$ in the one-form
+$\Theta_{\bg+h}$. Thus the variation paired with this form is held
+fixed. The degree is in $h$ and its jets together. The tensor with
+both indices lowered generally has different coefficients.
+
+\begin{proposition}[Killing rank]\label{prop:killing}
+Suppose the values of local Killing fields of $\bg$ span at least
+$k$ tangent directions on a dense open set. Then
+$\Theta_{[r]}$ is variational for $0\le r\le k$. In particular
+$\Omega_{\bg}=0$ in the presence of even one nontrivial Killing
+field on a connected patch.
+\end{proposition}
+
+The rank here counts directions on the base, as in
+\cite[Theorem~2.1]{AP95}. For example the flat isometry group
+has dimension $D(D+1)/2$ but this rank is $D$.
+On a constant-rank neighborhood the theorem applies directly.
+On the dense regular set its conclusion extends by continuity. Isometry pullbacks act linearly on the
+perturbation fibers and leave the coefficients invariant. A local
+Killing field $X$ induces $\lie_X h$ on perturbations.
+The identity $\Theta_{\bg+h}(\lie_X h)=0$ holds for compactly
+supported $h$ by conservation. Indeed the contraction is a divergence
+and the background flux can be subtracted. These are precisely the
+polynomial symmetries and conservation laws needed there. We give
+the argument directly.
+
+\begin{proof}
+For $r\ge1$ put $n=r+1$. Consider the forms $H_{0i}$ of
+Section~\ref{sec:weight} at $\bg$ only. Differentiate
+\eqref{eq:horizontal} $n-1$ times. The term containing $\lie_X\bg$
+vanishes, using a cutoff equal to one on the support of the tests.
+Hence
+\[
+  \sum_{i=1}^{n-1} H_{0i}(h_0,\ldots,\lie_Xh_i,\ldots,h_{n-1})=0 .
+\]
+Here and below the notation lists the inputs in label order.
+If some form were nonzero, its highest total symbol with anchor
+zero would give $\sum_{i>0} p_i(X)H_i=0$ at the point, for every
+Killing field. For $r\le k$ the $r$ columns of evaluations on $k$
+independent directions are generically independent. This contradicts
+a nonzero symbol by continuity. The coefficient is therefore closed.
+Its action is $\Theta_{[r]}(h)(h)/(r+1)$ by radial integration, also
+valid for $r=0$. A Killing field zero on an open set vanishes on a
+connected patch by the Killing transport equations.
+\end{proof}
+
+In four dimensions this gives degree four on a space form, at least
+three on a spatially homogeneous cosmology, and at least two in a
+stationary axisymmetric region with independent Killing directions.
+The variations themselves need obey no symmetry.
+
+\begin{proposition}[Regular orbits]\label{prop:regular}
+On an oriented patch let the Killing rank be constant $k$, $1\le k<D$.
+Suppose $D-k$ natural scalar invariants $I_\alpha$ have independent
+background gradients there. Locally there is an identically conserved
+natural equation whose first failure of variationality about $\bg$
+occurs at degree $k+1$.
+\end{proposition}
+\begin{proof}
+Choose $N$ with $2N+2$ larger than the orders of the $I_\alpha$.
+At $\bg$, $\Box^N\RR$ is locally a smooth function $f(I)$, since the
+Killing directions fill the tangent spaces to the common levels of
+$I$. Here $\RR$ is scalar curvature and $\Box=\nabla^a\nabla_a$.
+Extend $f$ smoothly after shrinking the patch. Fix this function in
+the equation. Put $J=\Box^N\RR-f(I)$ and use \eqref{eq:basic} with
+\begin{equation}\label{eq:killing}
+ U=(J,\Box J,\ldots,\Box^{k+1}J,I_1,\ldots,I_{D-k})^T .
+\end{equation}
+Only the numerical function $f$ is chosen using the background.
+All entries are then intrinsic functions of the variable metric.
+
+The first $k+2$ entries vanish on $\bg$. Thus the one-form begins
+at degree at least $k+1$. In degree $k$ of \eqref{eq:exterior}
+all $D-k$ invariant rows must supply spacetime columns. The
+remaining rows supply two variations and $k$ gradients. In an
+orthonormal coframe use Fourier symbols $\partial\mapsto\ii p$ and
+write $y_i=p_i^2$, $\rho_i=y_i\tr A_i-p_i^a p_i^b A_{i\,ab}$.
+For $k+2$ legs with sum zero, the highest mixed symbol is, up to sign,
+\[
+ \begin{gathered}
+ \ii^k \det[p_2,\ldots,p_{k+1},\dd\bar I_1,\ldots,\dd\bar I_{D-k}]\\
+ {}\times\prod_{i=0}^{k+1}\big((-y_i)^N\rho_i\big)\,
+ \prod_{i<j}(y_i-y_j) .
+ \end{gathered}
+\]
+Indeed the linearized scalar rows have symbols $(-y)^{N+j}\rho$,
+and assigning the gradient legs to columns gives the first
+determinant. The orders of $I_\alpha$ make the subtraction in $J$
+invisible here. The projected $k$ covectors may be chosen
+independent. Distinct nonzero norms and nonzero $\rho_i$ are
+simultaneously generic, since $k+2\ge3$. Thus the symbol is nonzero.
+\end{proof}
+This answers two different symmetry questions. The Helmholtz form
+itself vanishes at the symmetric metric. Its derivatives in directions
+that break the symmetry can fail to vanish.
+
+\lead{An explicit one-symmetry example}
+In four dimensions take the ultrastatic metric
+\[
+ \bg=-\dd t^2+e^{2\psi}\sum_{a=1}^3(\dd x_a)^2,\qquad
+ \psi=x_1^3+x_2^5+x_3^7 .
+\]
+The three spatial gradients of $I=(\RR,\Box\RR,\Box^2\RR)$
+at the origin are independent.
+Indeed on time-independent scalars
+\[
+ \bar{\RR}=e^{-2\psi}(-4\Delta\psi-2|\partial\psi|^2),\qquad
+ \bar\Box f=e^{-2\psi}(\Delta f+\partial\psi\cdot\partial f)
+\]
+with Euclidean derivatives on the right. The $j$th row of the
+spatial Jacobian of $I$ uses at most $2j+1$ derivatives of $\psi$.
+It has zeros above the diagonal, since terms involving $x_a$ for
+$a>j$ cannot contribute. The diagonal is $-4(2j+1)!$ since a
+term involving $x_j$ already uses the full derivative budget.
+Time translation is Killing and the gradients leave no further
+Killing direction. The choice $k=1,N=3$ in \eqref{eq:killing}
+therefore gives failure at quadratic order.
+
+This is a local statement about Taylor coefficients on unrestricted
+perturbations. Along a family consisting entirely of metrics with a
+Killing field, the pullback of $\Omega$ vanishes pointwise by
+Proposition~\ref{prop:killing}. Degenerate scalar invariants need
+not distinguish orbits on a general pseudo-Riemannian manifold.

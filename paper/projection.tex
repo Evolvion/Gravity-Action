@@ -1,0 +1,88 @@
+\sect{Removing the first possible defect}\label{sec:projection}
+
+In four-dimensional spacetime fix a constant $\Lambda$ and write
+$E=G+\Lambda g$ and $\EE_G$ for its density in
+\eqref{eq:density}. The six-form description has a consequence
+for Einstein gravity perturbed by a general correction.
+
+\begin{theorem}\label{th:projection}
+Let $\EE$ be the density of any natural conserved metric tensor
+of weight at most six. There are a natural scalar $L$ and a natural
+linear differential operator $K_g$ of order at most two on its
+density argument such that
+\begin{equation}\label{eq:split}
+                    \EE=\EE[\eu(L)]+K_g\EE_G .
+\end{equation}
+Thus $I-\epsilon K_g$ makes $\EE_G+\epsilon\EE$ variational
+modulo $O(\epsilon^2)$, with inverse $I+\epsilon K_g$ to that
+accuracy. The expansion is in the coupling $\epsilon$, with no
+smallness assumption on the metric.
+\end{theorem}
+
+\begin{proof}
+Project the curvature to the affine subspace with
+$\Ric=\Lambda g$, preserving the Weyl component $C$,
+\begin{equation}\label{eq:project}
+             \pi R=C+\tfrac{\Lambda}{6}g\owedge g .
+\end{equation}
+Here $(g\owedge g)_{abcd}=2(g_{ac}g_{bd}-g_{ad}g_{bc})$ and
+$\owedge$ is the Kulkarni--Nomizu product. All quantities in
+\eqref{eq:project} are written in an orthonormal frame.
+
+\lead{The Weyl subspace}
+On the image of $\pi$ a basic six-form restricts to zero. Indeed
+the real dimension there is ten and the generic Lorentz orbit has
+dimension six. For an explicit check, the Hodge star on bivectors
+squares to $-I$. The self-dual block identifies Weyl data with the
+complex traceless symmetric matrix $E_{\rm el}+\ii B_{\rm mag}$,
+up to the convention for the sign of the magnetic part. Spatial
+rotations act by real skew commutators and boosts by imaginary
+skew commutators. This follows by using the basis
+$e^0\wedge e^j-\ii{}^\star(e^0\wedge e^j)$ in that block.
+At a diagonal real matrix with distinct eigenvalues a commuting
+complex skew matrix is zero. Thus full orbit rank holds somewhere
+and hence on a dense open set by a nonzero polynomial minor.
+Only $10-6=4$ transverse directions remain. The restricted
+six-form vanishes there and then everywhere by continuity.
+
+\lead{A primitive vanishing with the Einstein equation}
+Take $\omega$ from Theorem~\ref{th:basic}. Put
+$H_t(R)=\pi R+t(R-\pi R)$. Since $\pi^*\omega=0$, the homotopy
+formula gives $\dd\beta=\omega$ with
+\begin{equation}\label{eq:primitive}
+ \begin{aligned}
+ \beta_R(v_1,\ldots,v_5)=\int_0^1
+    \omega_{H_t(R)}\big(&R-\pi R,\\[-2pt]
+                 &DH_t v_1,\ldots,DH_t v_5\big)\,\dd t .
+ \end{aligned}
+\end{equation}
+Equivariance of $H_t$ preserves basicness and the reflection
+character. The curvature decomposition in dimension four gives
+\begin{equation}\label{eq:Einsteinfactor}
+ R-\pi R=\tfrac12g\owedge E
+                  -\tfrac16(\tr_g E)g\owedge g .
+\end{equation}
+For example this follows by substituting
+$\Ric=E+(\Lambda-\frac12\tr_g E)g$ into
+$R=C+\frac12g\owedge\Ric-\frac1{12}\RR\,g\owedge g$.
+
+In $\cT\beta$ use \eqref{eq:Einsteinfactor} in the first
+argument before integrating by parts. The integrand is now a
+pairing of $\EE_G$ with an operator of order at most two on the
+test variation. Replacing $E$ in that first slot by an arbitrary
+symmetric tensor preserves frame independence. The replacement is
+equivariant and any change of the remaining frame derivatives is
+an orbit tangent annihilated by $\omega$. Only $\delta_h R$
+differentiates $h$. The formal adjoint gives $K_g$, which may differentiate $\EE_G$ itself.
+Subtracting the resulting density leaves a natural conserved
+variational equation by \eqref{eq:dT} and
+\eqref{eq:classify}. Theorem~\ref{th:trace} gives a natural
+scalar for it. Multiplication and expansion to first order give
+the assertion.
+\end{proof}
+
+The representative $K_g\EE_G$ vanishes on an Einstein metric on
+a neighborhood. Merely setting $E$ to zero at one point need not
+annihilate its derivatives. The choices of primitive and multiplier
+are not unique. The proof gives neither a finite-order inverse
+at fixed nonzero coupling nor an equivalence of all solution branches.

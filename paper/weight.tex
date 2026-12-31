@@ -1,0 +1,172 @@
+\sect{A bound on derivatives of curvature}\label{sec:weight}
+Assign weight zero to the metric and its derivatives through order two,
+and weight $j-2$ to a derivative of order $j\ge3$. A bound $B$ means
+that in local coordinates $\EE$ is polynomial in derivatives of orders
+three and higher, with total weight at most $B$. The coefficients can
+depend smoothly on the lower jets. This bound is preserved by coordinate
+change. For instance an $a$-fold covariant derivative
+of curvature has weight at most $a$ by successive differentiation.
+
+\begin{theorem}[Weight bound]\label{th:weight}
+For any $D\ge2$, if $B<D+2$ then $\Omega=0$.
+\end{theorem}
+\noindent
+For instance, a conserved natural sum with smooth curvature
+coefficients multiplying second derivatives of curvature or products
+of two first derivatives has $B\le2$. The allowed weights also
+include higher powers in higher dimension.
+The hypothesis will be derived from differential order alone in
+dimension three. Dimension four requires analysis of equality.
+
+\lead{Placements}
+For $n\ge2$ label the two tests and the $n-2$ directions of
+differentiation by $0,\ldots,n-1$. A \emph{placement} specifies
+the slot paired with the output of the density. Write
+\[
+ \mathcal P_r=\int h_{r\,ab}\,
+   D^{n-1}\EE_g^{ab}[h_k:k\ne r]\,\dd^D x .
+\]
+The remaining slots are symmetric. With no factorial in the
+directional derivatives, the integrated form
+\[
+ H_{ij}=D^{n-2}\Omega_g(h_i,h_j)[h_k:k\ne i,j]
+       =\mathcal P_j-\mathcal P_i
+\]
+is skew in $i,j$ and satisfies $H_{ij}+H_{jk}+H_{ki}=0$.
+This cyclic identity expresses $\delta\Omega=0$.
+
+\lead{Anchored expressions and symbols}
+Choose any slot $a$ as \emph{anchor}. Integrate by parts until
+$h_a$ is undifferentiated. After collecting equal derivatives,
+each component of the resulting expression has the form
+\[
+ \int h_a\sum_{\alpha} C^a_\alpha(x)
+                  \prod_{k\ne a}\partial^{\alpha_k} h_k\,\dd^D x ,
+\]
+where tensor indices are suppressed and $\alpha_k$ are
+multi-indices. This choice can be made on the difference of the
+two placements regardless of which slots were paired with the output.
+
+Let $W_n$ be the largest $\sum_{k\ne a}|\alpha_k|$ with a nonzero
+coefficient in this difference, over all pairs $i,j$, metrics
+and points of the patch. Set $W_n=-\infty$ if the form vanishes
+identically. The \emph{top symbol} at a point is the polynomial
+obtained in degree $W_n$ by replacing each differentiated input
+by $p_k^{\alpha_k} A_k$ and the anchor by $A_a$. Here the $A_k$
+are constant symmetric polarizations and the momenta satisfy
+$\sum_k p_k=0$.
+
+\lead{Independence of the anchor}
+Both $W_n$ and the top symbol are independent of $a$.
+Indeed, for a fixed anchor the collected coefficients are unique.
+Arbitrary compact tests in $h_a$ determine the integrand paired
+with that slot. At any point the remaining finite jets can be
+prescribed independently by polynomials times cutoffs. Their
+multilinear coefficients are therefore determined.
+
+Moving all derivatives off another slot $b$ cannot raise the total
+degree. Moving them back gives the reverse inequality by uniqueness.
+In top degree no derivative can hit a coefficient. The product
+rule and the signs of integration by parts thus implement exactly
+$p_b=-\sum_{k\ne b}p_k$. This proves equality of the symbols on
+closed momenta. In particular a zero symbol there has every
+anchored coefficient of that degree zero, since the nonanchor
+momenta are free.
+
+\lead{A maximum over all polarizations}
+Each differentiated input in $D^{n-1}\EE$ can use two derivatives
+before paying any weight. A derivative with respect to a jet of
+order $j>2$ lowers the available polynomial weight by $j-2$.
+Derivatives with respect to lower jets act on the smooth
+coefficients. Thus
+\begin{equation}\label{eq:budget}
+ W_n\le 2(n-1)+B .
+\end{equation}
+This remains true after integration by parts. Suppose $\Omega\ne0$
+and let
+\[
+ w=\max_{n\ge2}(W_n-2n),\qquad
+ n=\min\{j:W_j-2j=w\}.
+\]
+Put $W=W_n$. The maximum exists because the integers are bounded above and at
+least $W_2$ is finite. We will prove $w\ge n-2\ge D$, whereas $w\le B-2$. No Taylor series of the
+equation is being summed.
+
+Use the same notation $H_{ij}$ for the symbol of degree $W$ at a
+point where it is nonzero. Put $H_i=H_{0i}$ and $H_0=0$.
+
+\begin{lemma}\label{lem:ward}
+Each symbol kills a pure gauge $A_j=p_j\sod v$ in every slot, where
+$\sod$ denotes symmetric product. On $\sum p_j=0$ one has
+\begin{equation}\label{eq:momentum}
+                         \sum_i p_i H_i=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiate \eqref{eq:horizontal} $n-2$ times. Use slot zero as
+anchor and count derivatives on all the other inputs including $X$.
+In degree $W+1$ only the principal part of $\lie_Xg$ in $H_i$ can
+occur. If a direction hits $\lie_Xg$, the count is at most
+$W_{n-1}+1\le W-2$ (absent for $n=2$). This proves the gauge assertion
+on the unanchored test slot. Exchanging the tests and moving
+the anchor proves it on the other. For a third slot $j$, use
+$H_{0i}=H_{0j}+H_{ji}$.
+
+Now differentiate \eqref{eq:horizontal} $n-1$ times. Choose $X$ with
+arbitrary value $v$ at the point, such that $\lie_Xg$ and its first
+derivatives vanish there. In normal coordinates take $\partial X=0$
+and $\partial_i\partial_j X^a=-v^b\partial_b\Gamma^a_{ij}$. This kills
+the variation of the connection and hence the indicated first jet.
+The term with $\lie_Xg$ unvaried has degree at most $W_{n+1}-2\le W$
+on the other inputs after integrating off slot zero. At degree $W+1$
+only $\lie_X h_i$ survives, with symbol $(p_i\cdot v) A_i$.
+Summing over its possible placements gives \eqref{eq:momentum}.
+This degree count is pointwise after integration off the anchor.
+The choice of $X$ requires no local isometry. A cutoff can impose
+compact support without altering the prescribed jet.
+\end{proof}
+
+\lead{Counting degrees on a linear subspace}
+If $n\le D+1$, independence of $p_1,\ldots,p_{n-1}$ on a dense
+open set in \eqref{eq:momentum} gives $H_i=0$. Thus $n\ge D+2$.
+Choose generic fixed covectors $q_i$ with sum zero, any $D$ of them
+independent. Vary only the scales,
+\[
+ K=\{t\in\mathbb R^n:\ \sum_i t_i q_i=0\},\qquad
+ p_i=t_i q_i .
+\]
+Keep the polarizations fixed. Put $s=\dim K=n-D\ge2$. Any
+$s$ coordinate functions on $K$ form a coordinate system, since
+closure determines the remaining $D$ scales using an invertible
+matrix. For a nonzero $H_i$ the restriction is generically nonzero
+since $t=(1,\ldots,1)$ is allowed.
+
+First treat $p_j$ as independent by eliminating
+a different leg. The coefficient $M^{ab}(p_j)$ of $A_{j\,ab}$
+is symmetric and satisfies $p_{j\,a}M^{ab}=0$. Its constant part is
+zero and its linear part is both symmetric on the output pair and
+skew on the first output and derivative indices, so is zero as well.
+Hence $t_j^2$ divides the restriction, in particular on both
+test legs. On every background leg $j\ne0,i$ we gain one more
+power. Insert this direction last by differentiating the
+$(n-1)$-slot expression with the anchor already on a test leg.
+The previously present inputs carry at most $W_{n-1}$ derivatives
+in total. This bound holds under differentiation since we maximized
+over \emph{all} metrics. By minimality $W_{n-1}<W-2$. The new
+direction must supply at least three derivatives.
+
+The linear functions $t_j$ on $K$ are pairwise nonproportional.
+Their powers therefore divide simultaneously in the polynomial
+ring on $K$. Thus
+\begin{equation}\label{eq:cubic}
+ t_0^2t_i^2\prod_{j\ne0,i}t_j^3\ \mid\ H_i|_K,\qquad W\ge3n-2 .
+\end{equation}
+Combining this with \eqref{eq:budget} yields
+\begin{equation}\label{eq:window}
+                 D+2\le n\le B,\qquad w\ge n-2 .
+\end{equation}
+This proves Theorem~\ref{th:weight}. At $B=D+2$ a failure forces
+$n=D+2$, $w=D$ and $W=3D+4$. The lower bound in
+\eqref{eq:cubic} uses only the choice of maximum and the two
+identities of Lemma~\ref{lem:ward}. We will use it again with a
+different upper bound on $W$.

@@ -1,0 +1,166 @@
+\sect{Total derivative order in a local expansion}\label{sec:effective}
+
+A cutoff in a gravitational derivative expansion counts \emph{all}
+derivatives in a monomial. For example a contraction of
+$\nabla^{(a)}R$ with $\nabla^{(b)}R$, where $a,b$ count
+covariant derivatives, has total count $4+a+b$ and weight at
+most $a+b$. An equation can have a small total count
+and still contain a high derivative on one factor.
+
+\begin{theorem}[Total count]\label{th:total}
+Suppose $F$ is polynomial in positive-order metric jets with
+smooth metric coefficients and total derivative count at most $K$.
+It is locally variational if $K\le3D+5$. In four dimensions this
+holds through $K=19$, hence through the 18-derivative terms of a
+pure metric expansion. No separate cutoff on the order of an
+individual factor is required.
+\end{theorem}
+
+\lead{Reduction to a flat symbol}
+The coefficients $F\wt k$ of Section~\ref{sec:scale} separate the
+counts and are individually conserved. Work at one count $k$.
+Each term of an anchored expression has total count $k$ on the
+inputs and background together, since integration by parts
+redistributes derivatives. If there is a defect, choose $n,W$
+as in Section~\ref{sec:weight}. Then
+\begin{equation}\label{eq:total}
+         n\ge D+2,\qquad 3n-2\le W\le k .
+\end{equation}
+For $k\le3D+5$ this forces $n=D+2$ and $k-W\le1$. In normal
+coordinates a first background derivative vanishes. Hence a nonzero
+symbol would already be nonzero at the flat metric. We give a short
+flat argument here so that this theorem does not require the full
+space-form classification in Appendix~\ref{sec:obstruction}.
+
+\begin{lemma}[Few derivatives at a flat metric]\label{lem:low}
+At the flat metric a nonzero leading symbol as above with $n=D+2$
+has $W>3D+4+\lfloor D/2\rfloor$.
+\end{lemma}
+\begin{proof}
+Suppose instead $W=3D+4+d$ with $0\le d\le\lfloor D/2\rfloor$.
+Write $H_i=\Delta_iP$ as in \eqref{eq:mainminor}, using $D$-rowed
+minors. The same proof gives a polynomial $P$, alternating in the
+$n$ legs, of momentum degree $2n+d$. Take rank-one inputs
+$u_i\otimes u_i$ and eliminate $p_0$. With all other independent
+momenta fixed, $P$ has order at least two at each $p_j=0$,
+$j>0$, by the gauge argument of Section~\ref{sec:weight} applied
+to $P$ itself.
+
+\lead{The quadratic coefficient on a vanishing leg}
+At a flat metric take the exact infinitesimal rotation $X=Mx$
+in the $(n-1)$-fold derivative of \eqref{eq:horizontal}.
+After anchoring, $\lie_X$ acts at zero by rotating each covector
+and polarization in its slot. The unvaried $\lie_Xg$ vanishes
+identically. If $J_i$ rotates $p_i,u_i$ and $p_0$ follows by
+closure with $u_0$ fixed, then
+\begin{equation}\label{eq:weighted}
+                   \sum_{i>0}\Delta_i J_i(M)P=0 .
+\end{equation}
+Indeed $\Delta_i$ is independent of leg $i$. This is an identity
+on the independent variables, with no division by a momentum norm.
+
+Put $p_j=rq$. For $i\ne j$ the minor $\Delta_i$ contains $r$
+and $J_iP=O(r^2)$, since it differentiates neither $p_j$ nor
+$u_j$ in the independent variables. In degree two in $r$ the
+generically nonzero $\Delta_j$ cancels and
+the coefficient is invariant under rotations of $q,u_j$ alone.
+One can complexify and change the metric to the Euclidean form,
+since the real infinitesimal rotations of the given signature
+span the complex orthogonal Lie algebra. By shear invariance and
+rotation invariance this coefficient, quadratic in each variable,
+is proportional to
+\[
+                   q^2u_j^2-(q\cdot u_j)^2 .
+\]
+Indeed for a unit $q$ the perpendicular space has a single
+invariant quadratic form, including when it is a line. Applying
+this to two distinct nonanchor legs shows that the coefficient of
+bidegree $(2,2)$ in their momenta is zero. It would be a product
+of their two invariant factors with a coefficient independent of
+both legs, whereas their exchange must reverse the sign.
+
+\lead{A polynomial of too low degree}
+Fix generic simple bivectors $Z_i$ and vary $p_i$ in their
+planes subject to closure. Solve $p_i\wedge u_i=Z_i$ as in
+Lemma~\ref{lem:planes}. The same denominator argument applies in
+dimension $D$ since the other planes span the space. The resulting
+polynomial on closed representatives is now homogeneous of degree
+$d$. It vanishes when any two nonanchor momenta are zero.
+To see this take a line in the space of representatives through
+a generic such point. All other momenta may stay nonzero since
+after removing three planes the remaining $D-1$ generic planes
+still span in dimension $D\ge2$. The two momenta become proportional to the
+line parameter, their partners scale inversely, and all other
+partners can be chosen regular. Only the bidegree $(2,2)$ term
+could survive in the limit, and it vanishes.
+
+Choose $m=\lfloor D/2\rfloor+2$ nonanchor planes. Their $m$
+two-component vectors are independent coordinate blocks on this
+linear space because the remaining $\lceil D/2\rceil$ planes span
+the ambient space. Complete them to coordinates if needed. Every
+monomial of degree at most $m-2$ misses two of these blocks.
+Vanishing when those blocks are set to zero kills its coefficient.
+This forces $P=0$ on generic inputs, a contradiction.
+\end{proof}
+
+This proves the first assertion of Theorem~\ref{th:total}.
+In four dimensions $-I$ preserves orientation, so odd total counts
+vanish. It remains to discuss $k=18$. Equation~\eqref{eq:total}
+gives $n=6$. The flat lemma and normal coordinates exclude
+$W=18$ and $17$. Thus $W=16$ and the remaining two derivatives
+make the coefficients linear in $R$. Lemma~\ref{lem:basic}
+reduces the problem to the following finite-dimensional statement.
+
+\begin{lemma}\label{lem:linear}
+In four dimensions a basic six-form on curvature space with
+coefficients linear in curvature vanishes.
+\end{lemma}
+\begin{proof}
+Only infinitesimal horizontality is needed. It is polynomial, so
+complexify and use the Euclidean real form. In the self-dual and
+anti-self-dual splitting of two-forms the symmetric curvature
+operator has blocks
+\[
+ R=\begin{pmatrix}sI+U&Y\\Y^T&sI+V\end{pmatrix},
+ \qquad \tr U=\tr V=0 .
+\]
+The Bianchi identity is equality of the two diagonal traces.
+The two rotation algebras act independently on the two
+three-spaces. Indeed the action of $\mathfrak{so}(4)$ on
+two-forms is faithful and both the source and the block rotation
+algebra have dimension six.
+
+Write $L_x$ for the six-form at $x$. Polarizing horizontality gives
+\begin{equation}\label{eq:cross}
+    L_x(M y,\ldots)=-L_y(M x,\ldots)
+\end{equation}
+for each infinitesimal rotation $M$ in this representation.
+For any two distinct summands among $U,V,Y$ one of the two
+rotation algebras acts on one and kills the other. The span of
+its images on the active summand is the whole summand. Indeed
+its orthogonal complement consists of fixed vectors, and neither
+a traceless symmetric matrix under conjugation nor a matrix of
+three vectors under left or right rotations has a nonzero fixed
+vector. Thus \eqref{eq:cross} first gives zero with $x$ in the
+inactive summand and the first slot in the active one. Applying
+\eqref{eq:cross} with arbitrary rotations now gives zero in the
+reverse order as well. If $x$ is scalar, only scalar arguments
+can remain.
+
+For $x$ in any one nonscalar summand, $L_x$ can therefore use only
+that summand modulo its orbit tangent and the scalar line.
+A generic $U$ or $V$ has distinct eigenvalues, so the orbit has
+dimension three in dimension five. A generic $Y$ has three distinct
+nonzero singular values, so the orbit has dimension six in dimension
+nine. For the latter, $AY=YB$ with $A,B$ skew forces $A$ to
+commute with $YY^T$, hence $A=B=0$. Including the scalar, the
+available dimensions are three, three and four. All are less
+than six. Continuity on each summand and linearity in $x$ prove
+the lemma and finish Theorem~\ref{th:total}.
+\end{proof}
+
+The theorem applies to a finite local truncation with the off-shell
+conservation identity, or coefficient by coefficient to a formal
+expansion with that identity. For example $\Box^8\Ric$ has count
+18 and order 18. Any conserved completion at that count is covered.
+We make no claim of optimality for the total-count cutoff.

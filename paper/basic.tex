@@ -1,0 +1,132 @@
+\sect{Classification at weight six}\label{sec:basic}
+
+Work in dimension four at a fixed signature. Use the algebraic
+curvature space $\cV$ of Lemma~\ref{lem:basic}. In a smooth
+local orthonormal frame write $R$ for the components of the curvature
+of $g$. They give a map from spacetime and the metric variables
+to $\cV$. For a basic $(4+r)$-form $\alpha$ on $\cV$ define the
+following $r$-form on metrics,
+\begin{equation}\label{eq:trans}
+ \begin{aligned}
+ (\cT\alpha)_g(h_1,\ldots,h_r)&=\int
+ \alpha_R(\delta_1 R,\ldots,\delta_r R,\\[-2pt]
+ &\hspace{22mm}\partial_1R,\ldots,\partial_4R)\,\dd^4x .
+ \end{aligned}
+\end{equation}
+The $\delta_i R$ are variations in the directions $h_i$.
+We use compact supports for tests throughout. For an
+orientation-independent equation require the form to transform
+by the determinant character under frame reversal. This cancels
+the sign from integrating the spacetime four-form.
+
+\begin{theorem}\label{th:basic}
+For every natural conserved equation of weight at most six,
+there is a unique smooth closed basic six-form $\omega$ on
+$\cV$ such that
+\begin{equation}\label{eq:classify}
+                         \Omega=\cT\omega .
+\end{equation}
+Every such six-form occurs. Its class modulo variational
+equations has a representative of order at most five and weight
+at most six.
+\end{theorem}
+
+\lead{Change of frame and exterior derivative}
+Derivatives of a change of frame contribute tangent vectors to
+the frame orbit. Horizontality kills them, and ordinary invariance
+takes care of the undifferentiated frame. Under an infinitesimal
+diffeomorphism the curvature varies by $X^i\partial_i R$ plus
+a tangent to the frame orbit. Thus \eqref{eq:trans} vanishes
+on a Lie derivative of the metric. Pullback commutes with the
+exterior derivative, and integrating the spacetime divergence
+against compactly supported variations gives
+\begin{equation}\label{eq:dT}
+                  \delta(\cT\alpha)=\cT(\dd\alpha).
+\end{equation}
+Here $\dd$ on the right is differentiation on $\cV$. Equivalently
+pull the form back to a finite parameter family of metrics and
+take the component with four spacetime differentials, placed last.
+This fixes the sign. Cartan's identity implies that $\dd\alpha$
+is again basic.
+
+\lead{Highest derivative terms}
+For $\alpha$ of degree $4+r$, four background derivatives of
+\eqref{eq:trans} have top possible degree $2r+12$. The symbol
+at that degree on rank-one inputs is
+\begin{equation}\label{eq:topT}
+ \det[p_r,\ldots,p_{r+3}]\,
+             \alpha_R(K_0,\ldots,K_{r+3}) .
+\end{equation}
+The $K_i$ are those of \eqref{eq:basic-symbol}.
+To reach this degree, each variation must contribute two
+derivatives and each of the four gradient columns must receive
+one background input with three derivatives. Assigning the four
+inputs in all orders gives exactly the determinant. No additional
+factorial enters the mixed derivative. The symbol determines
+$\alpha$. Choose one vector in each of the last four planes to
+form a basis. For generic inputs the sum of the first $r$ vectors
+has all components nonzero in that basis. Rescale the last four
+vectors to close the momenta and adjust the partners to preserve
+the bivectors. This gives a nonzero determinant for generic
+choices. Simple curvature squares span $\cV$.
+
+\begin{proof}[Proof of Theorem~\ref{th:basic}]
+If $\Omega\ne0$, \eqref{eq:window} forces the least maximizing
+arity to be six and the degree to be 16. The symbol coefficients
+depend only on $R$ in normal coordinates, as explained after
+Lemma~\ref{lem:basic}. Take its basic form $\omega$, initially
+without assuming it closed. For $\Omega=0$ take $\omega=0$.
+
+Set $\Psi=\Omega-\cT\omega$. By \eqref{eq:topT} the degree-16
+symbol cancels for every background. Use $W_j(\Psi)$ for the
+anchored degrees of its derivatives. We have
+\[
+           W_j(\Psi)\le 2j+4,\qquad W_6(\Psi)\le15 .
+\]
+Indeed the bound for $\Omega$ follows from \eqref{eq:budget}.
+For $\cT\omega$ each input costs at most two derivatives except
+for the four gradient columns, each of which can add one. This
+count holds in a frame chosen algebraically in the metric.
+
+\lead{Closedness of the recovered form}
+We claim $W_7(\Psi)\le17$. If its degree were 18, each of the
+five background inputs would carry at least three derivatives
+by insertion last into the anchored six-input expression.
+Both test slots kill pure gauge at top degree by differentiated
+horizontality and skew symmetry, since the terms with a varied
+Lie derivative have degree at most $15+1$. The argument of
+\eqref{eq:cubic} on the space of closed scales now requires
+$5\cdot3+2\cdot2=19$ derivatives. Only the two test slots use
+gauge here. We have not used closedness of $\Psi$.
+
+Four derivatives of $\delta\Psi$ therefore have degree at most 17,
+being sums of placements of a seven-input expression. But
+$\delta\Psi=-\cT(\dd\omega)$ since $\delta\Omega=0$.
+Formula~\eqref{eq:topT} at $r=3$ gives a degree-18 symbol which
+can vanish only if $\dd\omega=0$. Hence $\Psi$ is closed as well.
+If $\Psi$ were nonzero the argument of
+Section~\ref{sec:weight} would force $W_6(\Psi)=16$.
+It uses only closedness, horizontality and the displayed degree
+budget, all now established. This contradiction proves
+\eqref{eq:classify}. Uniqueness follows from \eqref{eq:topT}.
+
+\lead{Realization}
+Conversely let $\omega$ be closed and basic. The ordinary radial
+homotopy $R\mapsto tR$ on $\cV$ gives a smooth basic primitive
+\[
+           \beta_R(v_1,\ldots,v_5)=
+           \int_0^1 t^5\omega_{tR}(R,v_1,\ldots,v_5)\,\dd t .
+\]
+It is basic by equivariance of the homotopy. The metric one-form
+$\cT\beta$ has exterior derivative $\cT\omega$ by \eqref{eq:dT}
+and is horizontal, hence gives a conserved tensor after integrating
+by parts. Its four gradients cost at most four units of weight
+and the curvature variation moves at most two derivatives onto
+the coefficients. Thus the weight is at most six and the differential
+order at most five. Subtracting this representative leaves a closed
+one-form.
+\end{proof}
+
+All homotopies here use the full space of algebraic curvatures.
+A formula singular at the flat jet, or defined only on a particular
+orbit stratum, need not admit such a primitive.

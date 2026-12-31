@@ -1,0 +1,62 @@
+\sect{The metric inverse problem}\label{sec:setup}
+Work locally in dimension $D\ge2$ in a fixed signature. A choice of
+orientation is allowed unless expressly excluded. Let $F_{ab}$ be a
+smooth natural symmetric tensor of the metric, of finite differential
+order, defined on all metric jets of this signature, including flat jets.
+Thus it transforms as a tensor under the relevant local
+diffeomorphisms and uses a finite list of metric derivatives at each
+point. No additional field, connection, preferred frame or explicit coordinate
+dependence is allowed. Assume the identity $\nabla_a F^{ab}=0$ for arbitrary metrics.
+The one-form under consideration is
+\begin{equation}\label{eq:density}
+ \Theta_g(a)=\int a_{ij}\EE^{ij}\,\dd^D x,\quad
+ \EE^{ij}=-\sqrt{|\det g|}\,g^{iu}g^{jv}F_{uv}.
+\end{equation}
+We write $F=\eu(L)$ when $\Theta=\delta\int L\,\dV$.
+Thus $\eu$ denotes the tensor obtained by varying the inverse metric.
+We use $\Box=\nabla^a\nabla_a$, scalar curvature $\RR$ and
+$R^a{}_{bcd}=\partial_c\Gamma^a_{db}-\partial_d\Gamma^a_{cb}+\cdots$.
+Variations and vector fields used in integrations by parts have compact
+support. A local action may depend on a reference metric.
+
+\begin{theorem}[Fourth order]\label{th:four}
+In dimensions three and four, if $F$ has differential order at most
+four, $\Theta$ is locally the variation of an action. In dimension
+four one can take a natural scalar Lagrangian. In Lorentzian
+dimension four the order bound is sharp even for tensors independent
+of orientation.
+\end{theorem}
+
+Write $\delta$ for exterior differentiation in the space of metrics.
+The Helmholtz test is the vanishing of the following integrated
+bilinear form $\Omega=\delta\Theta$ for every $g$,
+\begin{equation}\label{eq:omega}
+ \Omega_g(a,b)=\int\big(b_{ij}D\EE_g^{ij}[a]-a_{ij}D\EE_g^{ij}[b]\big)\,\dd^D x.
+\end{equation}
+Necessity follows by commuting second variations. If $\Omega=0$,
+integrating along a short line segment of metrics recovers the action
+by the Vainberg--Tonti formula \cite{VK},
+\[
+ S[g]=\int_0^1\Theta_{g_*+t(g-g_*)}(g-g_*)\,\dd t .
+\]
+Indeed variation in direction $a$ gives the integral of
+$\partial_t(t\,\Theta_{g_*+t(g-g_*)}(a))$. This establishes local variationality.
+Once local variationality is known, the remaining question is
+whether the Lagrangian can itself be chosen natural. Anderson's
+theorem \cite{Anderson}, in the form stated for metric systems in
+\cite[Sec.~5]{AP}, gives an affirmative answer in four dimensions. In three dimensions the general decomposition allows
+a Cotton term in addition to the Euler tensor of a natural scalar.
+Section~\ref{sec:trace} constructs a Lagrangian directly in
+four-dimensional spacetime.
+
+\lead{The identity used in the proof}
+For $\mathcal X(g)=\lie_Xg$, integration by parts gives
+$\Theta_g(\mathcal X(g))=2\int X_b\nabla_a F^{ab}\,\dd V_g=0$.
+The pairing is invariant under the flow of $\mathcal X$ by naturality.
+Cartan's formula thus gives
+\begin{equation}\label{eq:horizontal}
+             \Omega_g(a,\lie_Xg)=0
+             \qquad\text{for all }a,X,g .
+\end{equation}
+This holds off shell, including at a metric with no local symmetries.
+We will use several derivatives of this identity.

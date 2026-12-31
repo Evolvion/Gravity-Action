@@ -1,0 +1,224 @@
+\sect{The first obstruction on a space form}\label{sec:obstruction}
+Let $\bg$ have constant sectional curvature and work on a connected
+oriented patch. Its scalar curvature is $R_0$. Write $\lambda(h)$
+for $D\RR_{\bg}[h]$ and set
+\[
+ b_j(g)=\Box_g^j(\RR(g)-R_0),\qquad
+ D b_j|_{\bg}[h]=\bar\Box^j\lambda(h) .
+\]
+A list $\alpha=(a_0<\cdots<a_{D+1})$ of nonnegative integers defines
+$\mathcal A^\alpha$ by putting $U=(b_{a_0},\ldots,b_{a_{D+1}})^T$
+in \eqref{eq:basic}. It starts in degree at least $D+1$.
+
+The symmetry rank is now $D$. Our next question concerns the
+entire coefficient one degree above this guarantee, including
+the terms containing the curvature of $\bg$. Isometries fixing a
+point provide the additional information.
+
+\begin{theorem}[Space forms]\label{th:rotation}
+For any signature and $D\ge2$ there is a unique finite linear
+combination of the $\mathcal A^\alpha_{[D+1]}$ such that
+\begin{equation}\label{eq:class}
+ \Theta_{[D+1]}-\sum_\alpha c_\alpha\mathcal A^\alpha_{[D+1]}
+                  \quad\text{is variational}.
+\end{equation}
+Every such combination occurs. A nonzero obstruction requires
+differential order at least $4D+5$ and this bound is attained.
+For a tensor independent of orientation all $c_\alpha$ vanish.
+In four Lorentzian dimensions the latter guarantee through degree
+five is sharp.
+\end{theorem}
+
+\lead{The highest symbol}
+Set $n=D+2$ and let $H_i$ now be the leading total symbol at $\bg$
+of the $D$th directional derivative of $\Omega$ in slots $0,i$,
+with the other $D$ slots the background derivatives. Assume it
+is nonzero of degree $W$. Use $\partial\mapsto\ii p$ from now on.
+In oriented orthonormal coordinates put
+\[
+ \begin{gathered}
+ y_i=p_i^2,\quad \rho_i=y_i\tr A_i-p_i^a p_i^b A_{i\,ab},\\
+ \Delta_i=(-1)^{i-1}\det[p_1,\ldots,\widehat p_i,\ldots,p_{D+1}] .
+ \end{gathered}
+\]
+The following symbol formula is the key step. For a real homogeneous
+alternating polynomial $f$ in the $n$ squared norms, on $\sum p_j=0$,
+\begin{equation}\label{eq:first}
+ \boxed{\displaystyle H_i=\ii^D\,\Delta_i
+          \left(\prod_{j=0}^{D+1}\rho_j\right) f(y_0,\ldots,y_{D+1})
+          \qquad (i>0).}
+\end{equation}
+The determinant and alternating polynomial have a scalar precedent
+in \cite[Theorems~4.1 and 4.8]{AP95}. The issue is to exclude
+other dependence on tensor polarizations and then handle lower
+orders on a curved space form.
+
+\lead{The determinant and gauge factors}
+The proof of Proposition~\ref{prop:killing} gives
+$\sum_{i>0}p_i H_i=0$. As in \eqref{eq:mainminor}, the signed
+minors have no common factor, hence $H_i=\Delta_i P$ for one
+polynomial $P$ alternating in all labeled legs. Differentiating
+\eqref{eq:horizontal} $D$ times gives the pure gauge identity of
+Lemma~\ref{lem:ward}. Here all terms in which a derivative hits
+$\lie_Xg$ vanish by Proposition~\ref{prop:killing}. Thus $P$
+kills $A_j=p_j\sod v$ in every slot. On a space form the coefficients
+of this symbol in oriented orthonormal frames are constant up to the
+frame action by local homogeneity.
+
+\lead{Isotropy at a point}
+Complexify the polynomial identities and change the background form
+to the Euclidean form by a constant complex basis change. A constant
+factor in the determinant can be absorbed in $P$. The real infinitesimal
+isometries of the original signature span the complex orthogonal Lie
+algebra after complexification. We may thus use real Euclidean rotations
+in these coordinates. For a skew matrix $M$ let $J_i(M)$ rotate
+$p_i,A_i$ simultaneously on leg $i$, with
+$\dot p_i=M p_i$ and $\dot A_i=M A_i+A_i M^T$.
+
+Return to the integrated identity in the proof of
+Proposition~\ref{prop:killing}, this time with a Killing field
+vanishing at the chosen point. In exponential coordinates about
+that point the corresponding isometry acts linearly. All rotations
+in the isotropy Lie algebra occur on a space form. Use leg zero as
+anchor before making this substitution, so there is no derivative
+on that leg. At the point the Lie derivative now preserves the
+order of each jet. In particular no lower order term enters the
+degree-$W$ identity.
+
+Explicitly, on the symbol of the other legs differentiate the replacement
+\[
+  (p_i,A_i)\ \longmapsto\
+  (e^{tM}p_i,e^{tM}A_i e^{tM^T}) .
+\]
+This is the pullback by the local isometry fixing the origin, with
+generator on covectors $M$. The momentum on the undifferentiated
+leg is always minus the sum of the remaining momenta. The cofactor
+$\Delta_i$ is independent of leg $i$. The weighted change of $p_0$
+is $-M\sum_{i>0}\Delta_i p_i=0$. Thus the anchored identity and
+ordinary simultaneous rotation invariance give respectively
+\[
+ \sum_{i>0}\Delta_i J_i(M)P=0,\qquad
+ \sum_{i=0}^{D+1}J_i(M)P=0 .
+\]
+Each sum is tangent to momentum conservation. Generically
+$(0,\Delta_1,\ldots,\Delta_{D+1})$ and the all-ones vector span
+the kernel of the full momentum matrix. Hence
+\begin{equation}\label{eq:rotate}
+ \sum_i w_i J_i(M)P=0\qquad\text{whenever}\qquad \sum_i w_i p_i=0 .
+\end{equation}
+
+The weights here depend on the momenta. Taking commutators as if
+the weights were constant would lose independent rotations of the
+polarizations. The next lemma uses the full vector fields including
+the derivatives of their weights.
+
+\begin{lemma}[Independent rotations subject to closure]\label{lem:rank}
+On a dense open set of Euclidean momenta with $\sum p_i=0$, the
+rotation fields \eqref{eq:rotate} and their Lie brackets span all
+infinitesimal rotations of the individual legs satisfying
+$\sum M_i p_i=0$, where $M_i$ can differ from leg to leg.
+\end{lemma}
+\noindent
+Appendix~\ref{app:rank} gives a proof by reduction to three coordinate
+axes. The calculation uses an exact $6\times6$ integer
+determinant. Here we give the consequences.
+
+\lead{One scalar per leg}
+A function killed by vector fields is killed by their brackets.
+Thus $P$ is invariant under the connected stabilizer of each generic
+$p_i$ separately. Pure gauge directions remove the row and column
+parallel to $p_i$. On the remaining symmetric $(D-1)$ by $(D-1)$
+matrix the only rotation-invariant linear functional is the trace,
+including when $D-1=1$. The transverse trace is $\rho_i/y_i$.
+Multilinearity gives
+\[
+ P=\left(\prod_i\rho_i\right) a(p),\qquad
+ a(p)=\frac{P(p,\mathbf1,\ldots,\mathbf1)}
+              {(D-1)^n\prod_i y_i}
+\]
+on the generic set. For example, on a non-null leg one can first
+restrict $A_i$ to the plane perpendicular to $p_i$ and then average
+over that plane's rotation group. This replaces $A_i$ by its transverse
+trace times the identity on the plane divided by $D-1$. The missing
+longitudinal part of the full identity is pure gauge.
+
+Each tangent vector to the fiber of the squared
+length map $\pi(p)=(y_i)$ there has $\dot p_i\perp p_i$ and
+$\sum\dot p_i=0$. Hence $\dot p_i=M_i p_i$ for rotations admitted
+by Lemma~\ref{lem:rank}. It follows that $\dd a$ annihilates the fiber
+tangents. This is a rational identity. Equivalently all $(n+1)$-rowed minors
+of $\dd\pi$ augmented by the row $\dd a$ vanish. It
+extends to complex momenta wherever these derivatives are regular
+and $\dd\pi$ has full rank.
+
+\lead{From local dependence to a polynomial}
+Choose complex null covectors $e_+,e_-$ with $e_+\cdot e_-=1$.
+Partition the $n$ labels into two sets $I,J$ of at least two elements.
+In each set choose nonzero real constants $c_i$ with sum zero.
+For $S=I,J$ set $L_S=\sum_{i\in S} y_i/c_i$. Define
+\begin{equation}\label{eq:section}
+ t_i=\begin{cases}c_iL_I&i\in I,\\-c_iL_J&i\in J,\end{cases}
+ \qquad p_i=t_i e_++\frac{y_i}{2t_i}e_- .
+\end{equation}
+This is a rational section of $\pi$. The $e_+$ coefficients sum to
+zero separately and the two sums of $e_-$ coefficients are $1/2$
+and $-1/2$. In particular $\pi$ has full rank along the section.
+Near a generic point of its image the submersion theorem gives
+coordinates consisting of $y$ and fiber variables. The latter
+derivatives of $a$ vanish, so $a$ equals its restriction to the
+section there. Equality on that open set gives a rational identity
+on the entire linear space of closed momenta.
+
+On the section take every polarization equal to $e_-\otimes e_-$.
+Then $\rho_i=-t_i^2$, even if $y_i=0$. Consequently the rational
+expression for $a$ in $y$ has possible denominators only from
+$L_I,L_J$. Swap one label in $I$ with one in $J$ and repeat. Neither
+of the two new linear forms is proportional to either old form,
+because the supports differ. The reduced denominator must be constant.
+Thus $a$ is a polynomial in the $y_i$. This argument includes $D=2$
+and needs no connectedness assumption on real momentum configurations.
+
+Return to the original signature. The scalar-curvature factors and
+squared lengths are unchanged by a simultaneous change of basis and
+background form. The constant determinant from the basis change enters only
+the overall scalar. Alternation in the legs makes the polynomial
+alternating in its $n$ arguments, since the section shows these
+arguments are independent. Reality of the original symbols gives
+$\overline{P(p,A)}=(-1)^D P(-p,A)=(-1)^D P(p,A)$ on real inputs.
+This proves \eqref{eq:first} with a real $f$. An orientation-independent
+equation has $f=0$ because reflection reverses $\Delta_i$ alone.
+In that case there is no nonzero highest symbol and the
+coefficient is variational.
+
+\lead{The number of derivatives}
+A nonzero alternating polynomial is divisible by
+$\prod_{i<j}(y_i-y_j)$, since it vanishes when two arguments agree.
+In $H_1$ hold $p_2,\ldots,p_{D+1}$ fixed and generic, put
+$K=\sum_{j=2}^{D+1}p_j$ and take
+\[
+ p_1=t\ell,\qquad p_0=-t\ell-K,\qquad A_j=\bg\quad(0\le j\le D+1).
+\]
+Choose $\ell^2\ne0$ and $\ell\cdot K\ne0$. Then $\Delta_1$ is a
+nonzero constant. The curvature factors supply degree four in $t$.
+The $2D$ differences involving one moving and one fixed norm supply
+degree $4D$. The difference of the moving norms supplies one further
+power since $y_0-y_1=2t\ell\cdot K+K^2$. The remaining polynomial
+factor cannot reduce this degree and is nonzero for generic data by
+\eqref{eq:section}. Thus
+\begin{equation}\label{eq:order}
+ \deg_t(H_1)\ \ge\ 4D+5 .
+\end{equation}
+In each of the two placements in $H_1$ only one differentiated
+leg has moving momentum. After integration off slot zero the order
+on leg one is still bounded by the order of the equation. When
+slot zero was an input, slot one was the undifferentiated output.
+Thus integrations by parts can move at most that many derivatives
+onto slot one. In particular the estimate remains valid even when
+higher total orders canceled earlier.
+
+\lead{Two different derivative bounds}
+In four dimensions this gives order at least $21$ at degree five
+in amplitude. Theorem~\ref{th:four} concerns arbitrary amplitude.
+Its fifth-order example cannot violate the action principle at
+degree five around a space form. The differential order and the
+degree in the perturbation answer different questions.

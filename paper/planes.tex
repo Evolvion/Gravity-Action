@@ -1,0 +1,105 @@
+\sect{The six-slot symbol in four dimensions}\label{sec:planes}
+Suppose the remaining symbol exists. We now work at the point where
+it is nonzero and identify the space of covectors with a real
+four-dimensional vector space $V$. No metric on $V$ is needed for
+the following argument.
+
+For generic closed momenta the four by five matrix of columns
+$p_1,\ldots,p_5$ has one-dimensional kernel. Its signed minors
+generate the kernel, so \eqref{eq:momentum} gives
+\begin{equation}\label{eq:mainminor}
+ H_i=\Delta_i P,\quad
+ \Delta_i=(-1)^{i-1}\det[p_1,\ldots,\widehat p_i,\ldots,p_5].
+\end{equation}
+Work in the joint polynomial ring of the five free momenta and
+all polarization entries. Any reduced denominator of $P$ would
+divide every minor. Each free column is missing from one minor,
+and no minor involves a polarization. Thus $P$ is polynomial,
+multilinear in the polarizations and of degree twelve in momenta.
+It is alternating in the six labeled legs.
+Indeed permutations fixing zero act on the cofactors with their sign,
+and exchanging $0,1$ changes the sign of $H_1$ while fixing $\Delta_1$.
+
+It suffices to study $A_i=w_i\otimes w_i$ by linearity. The gauge
+identity implies that $P$ is unchanged by $w_i\mapsto w_i+c_i p_i$
+independently on each leg. Put $Z_i=p_i\wedge w_i$.
+
+\begin{lemma}[Choice of representatives]\label{lem:planes}
+Let the $Z_i$ be nonzero simple bivectors in $\bigwedge^2 V$.
+Suppose the planes remaining after any one is deleted span $V$.
+On closed representatives $P$ then depends only on the $Z_i$.
+Write its value as $\Xi(Z_0,\ldots,Z_5)$.
+For five fixed generic $Z_1,\ldots,Z_5$ and fixed $w$, the
+value at $Z_0=a\wedge w$ extends to a homogeneous quadratic
+polynomial $F(a)$ on $V$.
+\end{lemma}
+\begin{proof}
+\lead{Independence of representatives}
+Write $L_i$ for the plane of $Z_i$. On the linear space
+\[
+  \mathcal K=\{(p_0,\ldots,p_5):p_i\in L_i,\ \sum_i p_i=0\}
+\]
+the projection to each $L_i$ is onto, since the remaining planes
+can supply any compensating sum. Thus the two coordinates of $p_i$
+are independent linear forms on $\mathcal K$. In particular the
+tuples with every $p_i\ne0$ form a dense open set.
+
+Choose a basis of $L_i$ with wedge $Z_i$. If $p_i=(x_i,y_i)$,
+either $(0,1/x_i)$ or $(-1/y_i,0)$ supplies a partner $w_i$
+where defined. Partners differ by a multiple of $p_i$, so all
+choices give the same rational function on $\mathcal K$ by shear
+invariance. For any proposed irreducible denominator, on each
+leg at least one of $x_i,y_i$ is free of that factor. Making
+those choices simultaneously removes the factor. The function is
+therefore polynomial. Scaling all $p_i$ by $t$ and all $w_i$ by
+$t^{-1}$ leaves $P$ unchanged since its two total degrees are
+both twelve. The polynomial on $\mathcal K$ is constant.
+
+\lead{An affine choice for the other five legs}
+Require that any four of the last five planes span $V$ and
+choose $Z_j=r_j\wedge u_j$, $j=1,\ldots,5$, with the $u_j$
+spanning $V$. Both conditions hold for generic frames. The first
+ensures the preceding deletion condition for every nonzero
+$a\wedge w$. For the second one may choose independent partners
+in four generic planes, then complete each pair to the given
+bivector.
+
+Fix a linear right inverse $S$ of the map
+$(s_j)\mapsto\sum_{j=1}^5s_j u_j$. Take $p_0=a$, $w_0=w$ and
+\[
+ (s_j)=S\!\left(-a-\sum_{j=1}^5 r_j\right),\qquad
+ p_j=r_j+s_j u_j,\quad w_j=u_j .
+\]
+The momenta close and $p_j\wedge u_j=Z_j$ identically.
+Evaluating $P$ gives a polynomial $F(a)$ on all of $V$,
+including $a=0$. Where $a\wedge w\ne0$ this is the desired
+value by independence of representatives.
+
+For $a\wedge w\ne0$ and $t\ne0$ scale all six momenta by
+$t$ and just the last five partners by $t^{-1}$. These
+representatives give $F(ta)$ and the degrees give the factor
+$t^{12-10}=t^2$. For fixed $w\ne0$ this proves
+$F(ta)=t^2F(a)$ on a dense set in $(a,t)$, hence everywhere
+by polynomiality. If $w=0$, the evaluation is identically
+zero by its degree in $w$.
+\end{proof}
+
+\lead{Four restrictions suffice}
+Fix five generic planes and $w$. We will show that $F$ vanishes
+on each of the first four of these planes. By alternation we
+may move the chosen plane to slot one. The sign of this
+permutation has no effect on vanishing. For $a$ on that plane,
+the first two planes share a line whenever $a\wedge w\ne0$.
+
+Four generic two-planes determine a quadratic form in dimension
+four by restriction. To see this take the planes spanned by
+\[
+ \begin{gathered}
+ (e_1,e_2),\qquad (e_3,e_4),\\
+ (e_1+e_3,e_2+e_4),\qquad (e_1+e_4,e_2+e_3).
+ \end{gathered}
+\]
+The first two leave only the four mixed entries. The third sets
+two of these to zero and relates the other two. The fourth
+eliminates both. This exhibits a nonzero minor of the restriction
+map, so the full-rank condition holds on a dense open set.

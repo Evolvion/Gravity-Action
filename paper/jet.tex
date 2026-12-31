@@ -1,0 +1,96 @@
+\sect{What fourth order permits}\label{sec:order4}
+Here the dimension is three or four. No assumption of polynomial
+dependence will be needed. Denote the order-three and order-four
+metric jets in a chart by $u,v$. Lower jets are parameters.
+
+\begin{lemma}\label{lem:weights}
+For a smooth symmetric divergence-free tensor of order at most four,
+the components of $\EE$ are polynomial in $u,v$. With respective
+weights one and two, their weight is at most four in dimension three
+and at most six in dimension four.
+\end{lemma}
+\begin{proof}
+The terms of order five in the divergence give
+\begin{equation}\label{eq:symbol4}
+ D_v\EE[A\otimes p^{\otimes4}]\,p=0 .
+\end{equation}
+Here a symmetric output matrix acts on a covector by contraction.
+Differentiate this identity $D-1$ times in $v$. Evaluated on
+$D$ pure derivative powers, the symmetric $D$th derivative kills
+all $D$ covectors by permutation of the inputs. These are generically
+independent. Pure powers span each symmetric derivative space, so
+$D_v^D\EE=0$. This is the highest-jet bound of
+\cite[Lemma~9]{AP}. Write $\EE=\sum_{m=0}^{D-1}T_m(u)[v^m]/m!$.
+
+We bound the degrees in $u$ by descending induction in $m$. Let
+$\ell\ge1$ and $J$ be a set of $r=m+\ell$ labels. Fix arbitrary
+polarizations $A_i$ and generic covectors $p_i$. For every subset
+$S\subset J$ of size $m$ let $Y_S$ be $D_u^\ell T_m$ evaluated on
+$A_i\otimes p_i^{\otimes4}$ for $i\in S$ and
+$A_i\otimes p_i^{\otimes3}$ otherwise.
+By \eqref{eq:symbol4}, $Y_S p_i=0$ for $i\in S$. In addition,
+\begin{equation}\label{eq:square}
+          \sum_{j\in L}Y_{L\setminus\{j\}}p_j=0,\qquad
+          L\subset J,\quad |L|=m+1 ,
+\end{equation}
+whenever $m=D-1$ or $\ell>\deg_u T_{m+1}+2$.
+
+Indeed set the fifth jets to zero and take the coefficient of degree
+$m+1$ in $v$ in $\partial_a\EE^{ab}+\Gamma^b_{ac}\EE^{ac}=0$.
+The derivative of $T_m$ through $u$ uses one additional $v$.
+All other terms use $T_{m+1}$ and are of $u$-degree at most
+$\deg_u T_{m+1}+1$, since differentiating a second jet introduces
+one $u$. The induction bound holds uniformly in the lower jets. The
+coefficients of the polynomial in $u$ are smooth in these parameters,
+so differentiating them preserves the same degree bound in $u$.
+Applying $\ell-1$ derivatives in $u$ kills these terms
+under the stated condition. Polarization in the $m+1$ fourth jets
+then gives \eqref{eq:square}.
+
+For $j\notin S$ take $L=S\cup\{j\}$ in \eqref{eq:square}.
+Contract with $p_j$ to obtain $p_j^T Y_S p_j=0$. The form $Y_S$
+descends to the quotient by the span of $p_i$, $i\in S$, of
+dimension $D-m$. If $\ell\ge (D-m)(D-m+1)/2$, the projected
+squares of the remaining covectors span the symmetric square for
+generic data. Then $Y_S=0$.
+
+For $m=1$ there is a stronger observation. Write $Y_i=Y_{\{i\}}$.
+The trilinear array $p_j^T Y_i p_k$ is symmetric in $j,k$ and
+skew in $i,k$ by \eqref{eq:square}, including repeated labels.
+It vanishes. Thus $Y_i=0$ as soon as $r\ge D$. For $m=0$,
+\eqref{eq:square} itself implies the same conclusion for $Y_\emptyset$.
+
+The table gives the derivative order $\ell$ in $u$ at which these
+arguments first suffice for the bounds we need.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular*}{\linewidth}{@{}cc@{\extracolsep{\fill}}rrr@{}}
+\toprule
+$D$ & $m$ & $\ell$ & $\deg_u T_m\le$ & weight $\le$\\
+\midrule
+3&2&1&0&4\\
+3&1&3&2&4\\
+3&0&5&4&4\\
+\midrule
+4&3&1&0&6\\
+4&2&3&2&6\\
+4&1&5&4&6\\
+4&0&7&6&6\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The identities hold at arbitrary jets. Genericity can be removed
+by polynomiality in the test covectors. Multilinearity and spanning
+by pure powers now give $D_u^\ell T_m=0$ at each step. This proves
+the lemma, locally in jet space if necessary.
+\end{proof}
+
+\lead{Consequence for the inverse problem}
+In dimension three, $B\le4<5$ proves the existence assertion of
+Theorem~\ref{th:four}. In dimension four, a failure would force
+$w=4$, $n=6$ and $W=16$ in Section~\ref{sec:weight}.
+For these six slots we must compare the leading symbols of two
+placements of $D^5\EE$. Equation~\eqref{eq:budget} shows that
+there is no term of higher total degree in either placement which
+could differentiate a coefficient and contribute to degree sixteen.
+The next two sections rule out this last possibility.

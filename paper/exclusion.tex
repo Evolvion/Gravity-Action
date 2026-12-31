@@ -1,0 +1,151 @@
+\sect{Excluding a fourth-order defect}\label{sec:exclude}
+Fix the five input polarizations of $D^5\EE$. Use arbitrary input
+covectors $q_1,\ldots,q_5$ and independent scalar variables $z_i$.
+Let $Y(z)$ be its degree-sixteen output matrix on covectors
+$z_iq_i$, divided by $\prod_i z_i^2$. The division is polynomial.
+A term of total degree sixteen needs all six units of weight from
+Lemma~\ref{lem:weights}, so no input has order below two. Each has
+order at most four. Thus $Y$ has degree six, at most two in each
+variable. Differentiating the divergence identity five times gives
+\begin{equation}\label{eq:Y}
+                          Y(z)\sum_i z_iq_i=0 .
+\end{equation}
+Before division the terms retained have degree seventeen.
+A variation of the connection contributes at most
+$1+2\cdot4+6=15$ derivatives.
+
+\lead{Diagonal identities}
+Write $Y_\alpha=[z^\alpha]Y$ and let $C_i$ be the coefficient
+with exponent two on $i$ and one on each of the other four
+labels. We need only
+\begin{equation}\label{eq:Cs}
+        C_iq_i=0,\qquad q_j^TC_iq_j=0\quad(j\ne i).
+\end{equation}
+Indeed, whenever $\alpha_k=2$, the coefficient with exponent
+raised to three at $k$ in \eqref{eq:Y} has just one term,
+$Y_\alpha q_k$. This proves the first identity. Now take the
+coefficient with exponents two on $i,j$ and one elsewhere,
+and contract on the left with $q_j$. Every term except
+$C_iq_j$ uses a symmetric matrix with exponent two on $j$,
+so is killed by that contraction.
+
+\lead{Three directions in a quotient plane}
+Suppose $q_b,q_c,q_d$ form a basis of a three-dimensional
+space $U$ and $q_i=\pm p$ with
+$p=q_b+q_c+q_d$. Then
+\begin{equation}\label{eq:kill}
+            w^TC_iw=0\qquad (w\in U).
+\end{equation}
+By \eqref{eq:Cs} the form descends to $U/\langle p\rangle$.
+There it vanishes on three distinct lines, the images of
+$q_b,q_c,q_d$. A binary quadratic with three zero directions
+vanishes identically. Explicitly, the image of $q_d$ is the
+negative sum of the first two, so the third diagonal gives
+$2q_b^TC_iq_c=0$. This proof works at a single tuple. A split
+$p=q_b+q_c$ would identify two of the three directions.
+
+\lead{Choosing the lines}
+Keep $Z_1$ fixed and take $w_0$ outside its plane $L_1$.
+To prove the required restriction of $F$, let
+$p\in L_1$ be nonzero and choose $w_1$ with $Z_1=p\wedge w_1$.
+The hyperplane
+\[
+             U=L_1+\langle w_0\rangle
+               =\operatorname{span}(p,w_0,w_1)
+\]
+is fixed as $p$ varies. Label the other four planes
+$L_b,L_c,L_d,L_e$. Require that none lies in $U$, that
+the lines $\ell_j=L_j\cap U$ for $j=b,c,d$ span $U$,
+and that no two of these lines span $L_1$.
+
+The span of each pair meets $L_1$ in a proper line.
+Outside these at most three lines the unique decomposition
+\[
+         p=q_b+q_c+q_d,\qquad q_j\in\ell_j
+\]
+has all three components nonzero. Choose $q_e\in L_e$ outside
+$U$. Then $q_b,q_c,q_d,q_e$ form a basis of $V$.
+Complete each $q_j$ by $w_j$ so $Z_j=q_j\wedge w_j$.
+
+\lead{Simultaneous genericity}
+For $L_1=\langle x,y\rangle$ put
+$n(v)=\det[x,y,w_0,v]$. In a background frame $(u,v)$
+the vector $n(v)u-n(u)v$ generates the intersection line.
+Thus the required conditions are open polynomial rank tests.
+In fact we can require that all three choices $p=x,y,x+y$
+avoid the exceptional lines. For one choice of the
+distinguished plane, take
+\[
+ \begin{aligned}
+ x&=e_1+e_2+e_3,\quad y=e_1+2e_2+3e_3,\\
+ w_0&=e_3,\qquad L_j=\langle e_k,e_4\rangle
+       \quad(j=b,c,d,\ k=1,2,3)
+ \end{aligned}
+\]
+with $j,k$ paired in order, and take $q_e=e_4$ in
+$L_e=\langle e_4,e_1+e_2\rangle$.
+The first three intersections are the coordinate axes in
+$U$. Each of $x,y,x+y$ has nonzero components along all
+three axes. This verifies the tests for one restriction.
+Relabeling gives a witness for each of the others.
+Multiply these nonzero polynomials by
+the determining minor of Section~\ref{sec:planes} and by the
+determinants of every four of the eleven frame vectors
+(the five pairs and $w_0$). Each determinant is a nonzero
+polynomial in the free entries. Their product is nonzero,
+so one dense open set suffices for all four restrictions
+and the spanning conditions of Lemma~\ref{lem:planes}.
+
+\lead{The coefficient of four cubes}
+Give the four background momenta independent scales
+$p_j=t_jq_j$, $j=b,c,d,e$. Put $p_1=p$ and
+$p_0(t)=-p-\sum_j t_jq_j$. Write
+$D_q=\det[q_b,q_c,q_d,q_e]$. For nonzero scales
+\eqref{eq:mainminor} gives
+\[
+        H_1(t)=D_q\left(\prod_j t_j^3\right)F(p_0(t)).
+\]
+Indeed $t_e\ne0$ puts $p_0(t)$ outside $U$, so
+$p_0(t)\wedge w_0\ne0$. The minor $\Delta_1$ supplies one
+power per leg. Using the partners $w_j/t_j$ keeps the four
+bivectors fixed. Restoring
+$w_j$ supplies two more powers per leg by quadraticity in
+each partner. This equality is polynomial on both sides by
+Lemma~\ref{lem:planes}, so it holds also at zero scales.
+Consequently
+\begin{equation}\label{eq:arrcoeff}
+   [(t_bt_ct_dt_e)^3]H_1(t)=D_q F(-p).
+\end{equation}
+
+Independently, compute the coefficient in
+$\mathcal P_1-\mathcal P_0$ from Section~\ref{sec:weight}.
+For either placement let $m$ be the order on the single
+differentiated input among $0,1$ and $m_j$ the four background
+orders before substitution for $p_0$. Substitution can only
+add powers of the $t_j$. Thus a contributing term satisfies
+\[
+   16=m+\sum_j m_j\le 4+3+3+3+3=16.
+\]
+Equality forces $(m,m_b,m_c,m_d,m_e)=(4,3,3,3,3)$.
+Only the constant part of the shifted input contributes.
+Removing two powers per input as in the definition of $Y$
+leaves exactly the exponents $(2,1,1,1,1)$ of $C_i$ in
+each placement.
+
+The output of $\mathcal P_0$ is paired with $w_0\otimes w_0$
+and its distinguished input has momentum $p$. For
+$\mathcal P_1$ the corresponding pair is $w_1\otimes w_1$
+and the momentum is $-p$. Both partners lie in the same $U$,
+so \eqref{eq:kill} gives zero in each case.
+Since $D_q\ne0$, equation~\eqref{eq:arrcoeff} gives $F(-p)=0$.
+
+\lead{Conclusion}
+The three choices $x,y,x+y$ determine the restriction of $F$
+to $L_1$. Relabeling gives zero on four determining planes,
+hence $F=0$. In particular $P$ vanishes on the original
+generic closed representatives. The five nonanchor momenta
+and six partners are free coordinates there. Polynomiality
+extends the vanishing to all closed momenta, and rank-one
+polarizations span. This contradicts the choice of a nonzero
+symbol in \eqref{eq:mainminor} and proves the existence assertion
+of Theorem~\ref{th:four}.

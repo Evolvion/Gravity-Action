@@ -1,0 +1,151 @@
+\sect{Verification and proof boundaries}\label{sec:verification}
+
+The 486 named Lean results in 61 mathematical modules include
+intermediate lemmas. Each of the 23 numbered statements uses
+a checked step and a written argument connecting the formal
+hypotheses to the metric problem. Lemma counts do not measure
+the fraction of a proof checked.
+
+\lead{Conservation and fourth order}
+Given the two full transfers by integration by parts, Lean
+applies the product rule to inputs and coefficients. It proves
+equality of the maximum degrees and of the symbols on closed
+momenta. On finite parameter families it differentiates
+horizontality, extracts both leading identities and constructs
+the vector field jet in normal coordinates. The weight proof
+chooses the arity and generic closed momenta and obtains the
+square and cubic factors from the supplied jet expansions
+and degree bounds.
+
+From the differentiated divergence identities Lean proves
+all seven rows of the degree table and exact Taylor truncation.
+For six slots it proves the signed-minor factorization,
+independence of representatives under the stated shear and
+scaling laws, and quadraticity by the affine construction
+of Lemma~\ref{lem:planes}.
+
+From the undivided degree-sixteen polynomial it derives
+the diagonal identities and vanishing on the three-dimensional
+span. It proves simultaneous genericity, constructs three
+intersection vectors and normalizes their partners.
+It extracts the coefficient of four cubes in both placements
+and eliminates the quotient.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}l@{}}
+\toprule
+Result & Step proved in Lean\\
+\midrule
+Theorem~\ref{th:four} & Two placements and a potential\\
+Theorem~\ref{th:weight} & Weight and equality bounds\\
+Lemma~\ref{lem:ward} & Leading gauge and transport terms\\
+Lemma~\ref{lem:weights} & Mixed jets and Taylor truncation\\
+Lemma~\ref{lem:planes} & Representatives and quadraticity\\
+Theorem~\ref{th:scale} & Radial test on an open cone\\
+Corollary~\ref{cor:integral} & Convergence and reconstruction\\
+Theorem~\ref{th:trace} & Rest frame and curvature pairing\\
+Corollary~\ref{cor:Einstein} & Einstein scalar from the integral\\
+Corollary~\ref{cor:trace-test} & Critical trace coefficient\\
+Lemma~\ref{lem:basic} & Polarization and uniqueness\\
+Theorem~\ref{th:total} & Count bounds from local data\\
+Lemma~\ref{lem:low} & Rotation and degree estimates\\
+Lemma~\ref{lem:linear} & Linear six-form in coordinates\\
+Theorem~\ref{th:basic} & Transgression and closedness\\
+Theorem~\ref{th:projection} & Weyl orbit and primitive\\
+Prop.~\ref{prop:killing} & Rank bound and radial action\\
+Prop.~\ref{prop:regular} & Scalar determinant\\
+Theorem~\ref{th:rotation} & Signed minors and realization\\
+Lemma~\ref{lem:rank} & Reduction to triples and rank\\
+Prop.~\ref{prop:even} & Two determinant factors\\
+Prop.~\ref{prop:remove} & Multiplier and inverse\\
+Theorem~\ref{th:tt} & Exchange obstruction\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+The written proof supplies the metric jet expansions, the
+joint polynomial in momenta and polarization partners, its
+symmetries and the identification of the two placement
+expansions with the metric symbol. The local potential
+obtained in Lean is a scalar function on a normed parameter
+domain. Locality in spacetime is established in
+Section~\ref{sec:setup}.
+
+\lead{When two directions coincide}
+As a comparison, fix $q_b,q_c,q_d,q_e$ to be the coordinate
+basis. With the degree bounds of Section~\ref{sec:exclude},
+\eqref{eq:Y} has $45\cdot10=450$ unknown scalar coefficients.
+The exact checks give rank $430$ at $q_i=\pm(q_b+q_c+q_d)$
+and $424$ at $q_i=q_b+q_c$. In the latter case Lean checks
+a symmetric polynomial satisfying \eqref{eq:Y} for which
+$w^TC_iw=2$ at $w=q_b+q_d$. It also recovers the missing
+identity for a continuous family. The proof of
+Theorem~\ref{th:four} uses only the three-direction case.
+
+\lead{Rescaling and trace}
+The proofs on an open cone compute the error in the Euler equation
+and obtain the rescaling criterion given the expansion of a possible
+critical defect. The scalar calculation proves convergence of
+\eqref{eq:Lreg} and the reconstruction formula.
+The rest-frame calculation classifies a rotation-equivariant
+response and computes both Hessians by Lorentz contraction.
+Simple curvature squares span the Bianchi subspace, and the
+quadratic remainder vanishes under the principal divergence
+identity. The smooth extension on metric jets, the identification
+of the Euler variations and the reduction to this remainder use
+the geometric arguments of Sections~\ref{sec:scale} and~\ref{sec:trace}.
+
+\lead{Curvature and total count}
+For the flat estimate Lean extracts a separate rotation from
+the weighted identity, proves the cancellation of the double
+quadratic coefficient and applies the polynomial bound on
+coordinate blocks. The plane coordinates and the limiting
+identification of that coefficient are inputs.
+For Lemma~\ref{lem:linear} there is a second proof.
+In a real diagonal frame the library implements the infinitesimal
+action on the Bianchi subspace. Polarizing horizontality on
+projected bivector products bounds the contraction rank by five
+on a spanning set. A nonzero six-form has rank at least six.
+The identification of the curvature space in a frame and the
+descent of the symbol to a horizontal form are written arguments.
+
+\lead{Appendices}
+For a smooth map on a finite parameter family times a coordinate
+cube, Lean proves \eqref{eq:dT} with matching values on opposite
+faces. It checks the determinant from the assignments of gradient
+columns and detection of a multilinear form by closed momenta.
+The residual argument excludes degree eighteen on seven inputs
+without a momentum identity for the residual. It deduces
+closedness given the cyclic symbol formula.
+The application to compact metric variations, frame changes
+and the derivation of that formula are in the text.
+The two homotopies use actual integrals of differential forms.
+On the Einstein slice the calculation starts from the self-dual
+description of the Lorentz action.
+
+The remaining checks include a radial action at fixed perturbative
+degree, the reduction of the rotation constraint to triples,
+finite products of operator series and square-free coefficient
+extraction for Theorem~\ref{th:tt}. The geometry of the isometries,
+the classification on space forms, the free multiplier normalization
+and the vacuum perturbiner construction remain written arguments.
+
+\lead{Exact calculations and replay}
+The Zenodo DOI for all versions is
+\href{https://doi.org/10.5281/zenodo.25817787}{10.5281/zenodo.25817787}.
+The source, Lean proofs and checks are at
+\url{https://github.com/Evolvion/Gravity-Action}.
+
+Run \mbox{\texttt{python3 -B verify.py}} in the repository root.
+The eleven groups cover the four planes, both signs of the
+split and the dependent case, the fifth-order examples,
+rotation brackets, timelike Hessians, internal momentum norms
+and two integer evaluations of the twelve-wave coefficient.
+Lean uses the bracket entries and wave residues as inputs.
+
+For each result \texttt{lean/COVERAGE.md} lists the hypotheses,
+sources and remaining steps. The script \texttt{lean/replay.py}
+checks dependencies, compiles afresh, audits declarations and
+runs the kernel checker. The permitted axioms are propositional
+extensionality, classical choice and the quotient rule.

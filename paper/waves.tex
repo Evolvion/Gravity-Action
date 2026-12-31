@@ -1,0 +1,235 @@
+\sect{An obstruction on vacuum waves}\label{sec:vacuum}
+In four Lorentzian dimensions take $\bg=\eta$ and $\Lambda=0$.
+Replace the scalar-curvature rows in \eqref{eq:basic} by Weyl rows,
+\begin{equation}\label{eq:weyl}
+ \begin{gathered}
+ W=C\cdot C,\qquad P=C\cdot{}^\star C,\\
+ U=(P,W,\Box W,\Box^2 W,\Box^3 W,\Box^4 W)^T .
+ \end{gathered}
+\end{equation}
+Let $\EE_C$ denote the density obtained from this one-form.
+It is natural, identically conserved and independent of orientation.
+Every row starts in degree two, so the first possible degree of
+$\EE_C$ is eleven.
+
+\begin{theorem}[A local multiplier obstruction]\label{th:tt}
+For $\gamma\ne0$, no smooth natural finite-order differential
+multiplier with nonsingular action on the free graviton polarizations
+at zero momentum makes
+\[
+                          \EE_G+\gamma\EE_C
+\]
+variational through degree eleven. In particular a natural multiplier
+admitting a smooth local differential inverse near flat space cannot
+do so. The first failure for this example is exactly degree eleven.
+\end{theorem}
+
+\lead{Normalization of the multiplier}
+Let $M_0^*(p)$ be the symbol of the formal adjoint at $\eta$,
+acting on metric variations. At $p=0$, spatial rotations act
+irreducibly on spatial symmetric trace-free matrices, which occur
+once among the components of a symmetric spacetime tensor. Thus
+$M_0^*(0)$ acts on them by a real constant $c$, assumed nonzero.
+A differential inverse implies invertibility of the constant term
+at zero momentum by composition at flat space.
+
+For any real nonzero null $p$ and a purely spatial transverse
+traceless polarization $A$, rotations about its spatial direction
+single out the two-dimensional subspace of weight two. No other
+component has this weight. Thus $M_0^*(p)A$ lies in that same
+subspace. A boost along the direction scales $p$ by any positive
+factor while leaving the transverse subspace pointwise fixed.
+Equivariance and continuity at zero imply
+\begin{equation}\label{eq:freeM}
+                           M_0^*(p)A=c A .
+\end{equation}
+This argument also permits a chosen orientation.
+
+\lead{The test}
+We first give twelve real null covectors with sum zero for which
+the one-form coefficient depends on which field is the variation.
+We then explain why all nonlinear terms in a putative multiplier
+drop out for a suitable family of formal fields. This second step
+is essential. Testing on a sum of free waves alone would leave
+nonlinear contributions from $\EE_G$.
+
+\lead{The input data}
+For each triple $(a,b,t)$ in the table set
+\[
+ \begin{aligned}
+ p&=t(-1-a^2-b^2,2a,2b,1-a^2-b^2),\\
+ u&=(-a,1,0,-a),\qquad v=(-b,0,1,-b),\\
+ \tilde u&=u-(u_0/p_0)p,\qquad \tilde v=v-(v_0/p_0)p,\\
+ A&=\tilde u\otimes\tilde u-\tilde v\otimes\tilde v .
+ \end{aligned}
+\]
+Here subscripts on vector components denote the time component.
+The two tilded covectors are spatial, orthonormal and transverse.
+Dropping the tildes adds pure gauge and leaves linearized Weyl
+curvature unchanged.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}rrrr@{\qquad\qquad}rrrr@{}}
+\toprule
+Leg & $a$ & $b$ & $t$ & Leg & $a$ & $b$ & $t$ \\
+\midrule
+0&$-3$&3&$-2$ &6&$-2$&1&3\\
+1&$-2$&0&1 &7&$-1$&$-3$&$-3$\\
+2&$-3$&0&2 &8&0&0&$-17$\\
+3&1&$-1$&2 &9&1&0&13\\
+4&$-1$&3&1 &10&0&1&$-9$\\
+5&$-1$&1&2 &11&$-1$&0&7\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $h_i=A_i e^{\ii p_i\cdot x}$. These modes solve the vacuum
+linearized Einstein equation. The covectors sum to zero. For
+$2\le |S|\le10$ all $4070$ subset momenta $p_S=\sum_{i\in S}p_i$
+are non-null. In fact $4\le |p_S^2|\le8832$ by integer enumeration.
+
+\lead{The six components contributed by a pair}
+Let $C_i$ denote the linearized Weyl tensor on $h_i$, with the
+phase suppressed. It equals the linearized Riemann tensor
+\[
+ (C_i)_{abcd}=\tfrac12\big(
+ p_a p_c A_{bd}+p_b p_d A_{ac}
+ -p_a p_d A_{bc}-p_b p_c A_{ad}\big)
+\]
+using $p=p_i$ and $A=A_i$. For the unordered pair $e=\{i,j\}$ put
+$k_e=p_i+p_j$, $s_e=-k_e^2$ and
+\begin{equation}\label{eq:pairs}
+ v_e=\big(2C_i\cdot{}^\star C_j,
+            \ 2(C_i\cdot C_j)(1,s_e,s_e^2,s_e^3,s_e^4)\big)^T .
+\end{equation}
+This is the mixed second variation of the column $U$. Terms varying
+the boxes or raising metrics cannot enter at this degree. A spacetime
+derivative on the column multiplies it by $\ii k_e$.
+
+\lead{The alternating coefficient}
+Evaluate $\delta\mathcal A$ on $h_0,h_1$ and extract the mixed
+coefficient of the other ten fields. Each row is quadratic at
+the required order. The first column pairs leg zero with another
+leg, the second pairs leg one, and four disjoint pairs remain.
+Let $\mathcal M$ be the perfect matchings of the twelve labels
+excluding a pair $\{0,1\}$. Order the pairs as
+$e_0\ni0,e_1\ni1,e_2,\ldots,e_5$, with the last four in any order.
+By \eqref{eq:exterior} the coefficient at total momentum zero is
+\begin{equation}\label{eq:sum}
+ \mathcal D=\sum_{\mathcal M}
+  \det[v_{e_0},v_{e_1},\ldots,v_{e_5}]
+  \det[k_{e_2},k_{e_3},k_{e_4},k_{e_5}] .
+\end{equation}
+The second determinant sums the assignments of the last four pairs
+to spacetime derivatives, with $\ii^4=1$. Both determinants change
+sign under exchange of two of those pairs. There is no further
+factorial. Of $11!!-9!!=9450$ summands, $9044$ are nonzero.
+The exact sum is
+\[
+ \begin{aligned}
+ \mathcal D&=9439249977304341155604454263160395\cdot10^{34}\\
+           &\quad+6227805101409776726887992328716288.
+ \end{aligned}
+\]
+To certify that it is nonzero it suffices to check
+\begin{equation}\label{eq:cert}
+             \boxed{\mathcal D\equiv296\pmod{1009}.}
+\end{equation}
+
+\lead{An independent calculation without exterior differentiation}
+Let $T_i$ be the coefficient of all eleven remaining fields paired
+with variation $h_i$ in \eqref{eq:basic}. Compute the mixed
+contractions using the spatial electric and magnetic matrices
+instead of spacetime bivectors. For each pair use
+\[
+ \begin{aligned}
+ W_{ij}&=16(E_i:E_j-B_i:B_j),\\
+ P_{ij}&=16(E_i:B_j+E_j:B_i).
+ \end{aligned}
+\]
+Choose a pair disjoint from $i$ for $P$. For the five rows
+$\Box^mW$ take the exterior product of the five-component rows
+$W_e s_e^m(1,0,0,0,0)$ if $i\in e$, and
+$W_e s_e^m(0,k_e)$ otherwise. Retain only disjoint labels in the
+product and sum. In label order the result modulo $1009$ is
+\[
+     (520,816,444,93,536,653,46,369,126,17,565,34).
+\]
+Over the integers $T_1-T_0=\mathcal D$ and $\sum_i p_i T_i=0$.
+The latter is the translation identity. It leaves room for a
+nonzero exchange difference.
+
+These are coefficients of differential expressions modulo spacetime
+divergences. One takes the constant Fourier component of an identity,
+without integrating an infinite plane wave. The complex phases
+encode real multilinear tests by polarization.
+
+\begin{proof}[Proof of Theorem~\ref{th:tt}]
+Use commuting parameters $z_i$ and a polynomial metric
+\[
+ g(z)=\eta+\sum_i z_i h_i+
+       \sum_{2\le |S|\le10}\left(\prod_{j\in S} z_j\right)
+                      A_S e^{\ii p_S\cdot x}.
+\]
+We choose $A_S$ to kill every square-free coefficient of $\EE_G$
+through degree ten. This is a finite perturbiner construction,
+related to the recursions in \cite{GJ}. A repeated label cannot
+contribute to a square-free coefficient.
+
+Suppose all smaller positive degrees have been killed. Before
+choosing $A_S$ the source at $S$ is transverse to $p_S$ by the
+contracted Bianchi identity. Connection terms multiply lower-order
+equations and vanish. For $p_S^2\ne0$ the linearized Einstein
+operator maps onto the transverse symmetric tensors. Indeed in
+harmonic gauge the linearized Einstein tensor is
+$p_S^2/2$ times the trace reverse of the input, itself transverse.
+Trace reversal is invertible. This solves every indicated step.
+
+Suppose the multiplied density is variational through degree eleven.
+So is
+\[
+  L(g)=(M_g-cI)\EE_G(g)+\gamma M_g\EE_C(g)
+\]
+since $c\EE_G$ is variational. Consider the coefficient $B_i$ of
+$\prod_{j\ne i}z_j$ in the zero-momentum part of
+$\langle\partial_{z_i}g,L(g)\rangle$, setting $z_i=0$. Derivatives
+are taken on ordinary polynomials before extracting coefficients.
+If $L$ is variational these twelve numbers are identical. They
+are all the coefficient of $\prod_j z_j$ in the action density
+pulled back along $g(z)$, modulo divergences. A translation-invariant
+density suffices by radial integration of the Taylor coefficients.
+Total spacetime derivatives have zero constant Fourier component.
+
+Every higher term of $\partial_{z_i}g$ uses a label, leaving at
+most ten for the equation, whose coefficients vanish there. The
+same argument eliminates every positive degree of the multiplier.
+For the remaining Einstein contribution move $M_0-cI$ by formal
+adjunction to $h_i$. Equation~\eqref{eq:freeM} kills it.
+The correction starts at degree eleven, so it only uses the linear
+terms of $g(z)$ and gives $B_i=\gamma c T_i$.
+Equation~\eqref{eq:cert} contradicts $B_1=B_0$.
+\end{proof}
+\noindent
+This proves an obstruction for the metric alone. It leaves open
+nonlocal transformations, multipliers singular at flat space and
+actions with additional fields. No claim about well-posedness,
+quantization or a measured scattering amplitude is needed.
+
+
+
+\lead{A change of the metric variable}
+Let $\widetilde g=\Phi(g)$ fix the flat background and suppose,
+through the degree in question,
+\[
+  \widetilde{\EE}(\Phi(g))=
+    N_g(\EE_G+\gamma\EE_C)(g).
+\]
+If $\widetilde{\EE}$ comes from an action, pulling back that action
+gives the multiplier $M_g=(D\Phi_g)^\dagger N_g$ by the chain rule
+and formal adjunction. The preceding proof uses only the Taylor
+coefficients through degree eleven. It therefore also excludes
+smooth natural formal redefinitions of finite differential order
+at each of those degrees when the composite free normalization
+is nonsingular. A local inverse on both factors suffices. The
+assumption that a transformed equation has the displayed form
+is substantive. Equality of solution sets alone is not being
+identified with such a multiplier.

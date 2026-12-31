@@ -1,0 +1,106 @@
+\sect{Realization and sharpness on a space form}\label{sec:sharp}
+For $\mathcal A^\alpha$ the degree-$D$ term of
+\eqref{eq:exterior} uses only the linearized rows
+$\bar\Box^{a_j}\lambda$. Their principal columns on leg $i$ are
+$v_i=\rho_i(({-y_i})^{a_j})_{j=0}^{D+1}$. On variation legs $0,1$
+take the mixed derivative of the remaining $D$ independent background
+amplitudes. The integrated highest symbol on closed momenta is
+\begin{equation}\label{eq:vand}
+ \ii^D\,\det[p_2,\ldots,p_{D+1}]\,
+     \det[v_0,v_1,\ldots,v_{D+1}].
+\end{equation}
+Assigning background legs to derivative columns gives the first
+determinant. The second contains $\prod_i\rho_i$ times an alternating
+monomial determinant. The mixed derivative here has exactly the
+normalization of $H_1$. Each distinct assignment occurs once.
+
+\lead{Descending in total degree}
+These monomial determinants are a basis of the alternating
+polynomials by grouping monomials with the same exponent multiset.
+Subtract the corresponding linear combination of the
+$\mathcal A^\alpha$ from $\Theta$. All terms are natural and
+identically conserved and the subtraction has removed the top symbol
+of the Helmholtz form at this degree in amplitude. It removes every
+placement by relabeling. Since all coefficients in
+\eqref{eq:first} are constant across the patch, this holds throughout.
+Repeat until the entire integrated form vanishes, a finite descent
+in the integer $W$. Radial integration gives \eqref{eq:class}.
+Uniqueness follows by applying \eqref{eq:vand} to the largest
+degree of a putative nonzero relation. This also accounts for all
+curvature corrections below the highest symbol.
+
+For consecutive exponents $a_j=j$ the last determinant in
+\eqref{eq:vand} is $\prod_i\rho_i\prod_{i<j}(y_i-y_j)$.
+For instance choose $p_{j+1}=j e^j$ with $1\le j\le D$ in an
+orthonormal coframe, $p_1=B e^1$ and $p_0$ by closure. With
+$A_i=\bg$, large real $B$ gives distinct nonzero norms in any
+signature. In particular the two large norms differ by a term linear
+in $B$. The local integrated symbol test gives compact real test
+variations when this polynomial is nonzero.
+
+\lead{What the formula detects}
+Since the exterior derivatives at this degree use only the linearized
+rows, they vanish whenever even one input has $\lambda(h)=0$.
+This conclusion holds for the full coefficient on a space form.
+It will be important for interpreting the obstruction on solutions.
+
+\lead{Attaining differential order $4D+5$}
+Use $b_j$ from Appendix~\ref{sec:obstruction}, $0\le j\le D+1$. In \eqref{eq:basic}
+take $\Phi=(-1)^a b_a$ and the remaining $b_j$ in increasing order
+as the $u$ list. Denote the one-form by $\mathcal A_a$.
+All the exterior derivatives \eqref{eq:exterior} agree since moving
+row $a$ to the front cancels $(-1)^a$. Thus
+$(\mathcal A_D+\mathcal A_{D+1})/2$ retains the nonzero Vandermonde
+example of \eqref{eq:vand}.
+
+To count derivatives let $k_j=2j+2$. Every monomial of $b_j$ has total
+derivative count at most $k_j$ with undifferentiated metric factors allowed.
+The coefficient of $\partial^l h$ in $\delta_h b_j$ therefore has
+count at most $k_j-l$. Integrating by parts cannot put more than $k_j$
+derivatives on a metric factor of this coefficient. On a different
+factor it can reach $k_j+k_a$ for the multiplier, or $k_j+k_i+1$
+for $\dd b_i$ with $i\ne a,j$.
+
+In the two chosen one-forms only $(a,j)=(D,D+1),(D+1,D)$ can
+exceed $4D+5$. In each case all derivatives must hit the multiplier,
+giving order $4D+6$. The signs are opposite and the remaining wedge
+is $\dd b_0\wedge\cdots\wedge\dd b_{D-1}$ in both cases. Write
+$L_j$ for the principal symbol of $\delta b_j$ at this metric.
+The potentially excessive term vanishes by
+\[
+ L_{D+1}^*L_D-L_D^*L_{D+1}=0,\qquad
+ L_j=(-\xi^2)^j L_0 .
+\]
+Thus the order is at most $4D+5$, and \eqref{eq:order} gives equality.
+This proves sharpness with orientation.
+
+\begin{proposition}[Four dimensions without an orientation]\label{prop:even}
+On a four-dimensional Lorentzian space form the first nonvariational
+coefficient can occur at degree six for an orientation-independent
+tensor.
+\end{proposition}
+\begin{proof}
+Take $\Phi=C\cdot{}^\star C$ and $(u_1,\ldots,u_5)=(b_0,\ldots,b_4)$.
+The orientation signs cancel. The one-form starts at least at degree
+six since $\Phi$ starts at degree two. In the top symbol of the
+degree-five part of \eqref{eq:exterior} use one variation and one
+background leg with transverse traceless data
+\[
+ \begin{aligned}
+ p&=(-1,0,0,1),& P&=\dd x^2-\dd y^2,\\
+ k&=(-1,0,0,-1),& X&=2\dd x\sod\dd y .
+ \end{aligned}
+\]
+Take four more background legs conformal with covectors
+$\ell_j=j e^j$ ordered by time, $x,y,z$ for $j=1,\ldots,4$.
+Use a conformal second variation with $q=(1,-2,-3,-4)$.
+The total momentum vanishes.
+
+The principal scalar curvature symbol kills both wave legs and
+linearized Weyl curvature kills each conformal leg. Thus the wave
+legs must enter the variation of $\Phi$. Their mixed coefficient
+is $-16$ since $\Phi=16E:B$. The remaining determinant uses the four
+independent $\ell_j$ and the five scalar rows on squared norms
+$28,-1,4,9,16$, all distinct and nonzero. The exterior derivative
+is nonzero, completing the proof of Theorem~\ref{th:rotation}.
+\end{proof}

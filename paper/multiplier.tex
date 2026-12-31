@@ -1,0 +1,51 @@
+\sect{Which failures can be removed?}\label{sec:mult}
+A nonclosed metric one-form can still define equations equivalent to
+Euler--Lagrange equations. We now allow a multiplier $M_g$, a smooth
+natural linear differential operator on symmetric contravariant
+densities, with coefficients depending on a finite metric jet. It
+acts on the equation before pairing with a variation. In particular
+it can differentiate the equation. We distinguish a formal inverse,
+finite at each amplitude degree, from a finite-order local inverse.
+
+\begin{proposition}[First degree with Einstein linearization]\label{prop:remove}
+Let $D>2$ and let $\bg$ be a space form solving
+$G+\Lambda g=0$. Suppose $\EE$ vanishes there and has the
+linearization of the Einstein density $\EE_G$ with this $\Lambda$
+and sign as in \eqref{eq:density}. A multiplier equal to the identity
+through degree $D-1$ makes $\EE$ variational through degree $D+1$
+in perturbation theory about $\bg$.
+\end{proposition}
+\begin{proof}
+The trace identity gives
+\[
+ \RR-R_0=-\frac{2}{D-2}\tr_g(G+\Lambda g),\qquad
+ R_0=2D\Lambda/(D-2).
+\]
+Thus $\lambda(h)$ is an algebraic contraction of $(\EE_G)_{[1]}(h)$.
+After integrating by parts each density from
+$\mathcal A^\alpha_{[D+1]}$ is a sum of products of $D+1$ factors
+linear in $\lambda(h)$ and its derivatives, with background
+coefficients. The variation row gives the adjoint acting on these
+products. Set one factor aside. The full subtraction of
+\eqref{eq:class} is therefore $K_{[D]}(h)(\EE_G)_{[1]}(h)$ with
+$K_{[D]}$ of degree $D$. Multiplication by $I-K_{[D]}$ gives the
+desired result and $I+K_{[D]}$ inverts it to this accuracy.
+
+In fact the splitting can be made natural before expanding. In each
+$\mathcal A^\alpha$ keep the variation operator $D b_j$ and its
+formal adjoint at $g$. Single out the multiplier $b_{a_0}$ in
+\eqref{eq:basic}, using the exact trace identity on its argument.
+This gives a natural $K_g$ beginning at degree $D$, with the
+subtracted density exactly $K_g\EE_G$.
+\end{proof}
+Consequently an equation consisting of $\EE_G$ plus just these
+representatives is formally equivalent to Einstein's equation to
+all orders, by the geometric series for $(I+K_g)^{-1}$. Each
+coefficient uses only finitely many differentiations. This statement
+does not give a finite-order inverse or exclude additional branches.
+The same trace argument applies to
+\eqref{eq:choicefive} at $\Lambda=0$. Even after varying any one
+row, at least one of the other Ricci rows contains a factor of the
+Einstein equation or a derivative of it. One may select such a factor
+before moving derivatives off the test variation.
+A related trace iteration for a different example is in \cite[p.~6]{NG}.
